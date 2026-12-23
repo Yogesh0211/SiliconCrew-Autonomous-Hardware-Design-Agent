@@ -1,0 +1,47 @@
+{
+ "status": "ok",
+ "run_id": "synth_0001",
+ "top_module": "TopModule",
+ "platform": "sky130hd",
+ "run_status": "completed",
+ "elapsed_sec": 116.34,
+ "stages_completed": "8/8",
+ "metrics": {
+  "area_um2": 39868.2368,
+  "cell_count": 2872,
+  "wns_ns": 0.0,
+  "tns_ns": 0.0,
+  "power_uw": 16200.0,
+  "power_mw": 16.2,
+  "fmax_mhz": 307.94,
+  "worst_slack_ns": 0.25,
+  "clock_period_min_ns": 3.25,
+  "timing_met": true,
+  "timing_corner": "TT (typical)",
+  "timing_note": null
+ },
+ "violations": {
+  "setup": 0,
+  "hold": 0,
+  "max_slew": 0,
+  "max_cap": 0,
+  "max_fanout": 0
+ },
+ "sources": {
+  "area_um2": "workspace/case_conwaylife_reference_3p5ns/synth_runs/synth_0001/orfs_reports/sky130hd/TopModule/base/synth_stat.txt",
+  "cell_count": "workspace/case_conwaylife_reference_3p5ns/synth_runs/synth_0001/orfs_reports/sky130hd/TopModule/base/synth_stat.txt",
+  "wns_ns": "workspace/case_conwaylife_reference_3p5ns/synth_runs/synth_0001/orfs_reports/sky130hd/TopModule/base/6_finish.rpt",
+  "tns_ns": "workspace/case_conwaylife_reference_3p5ns/synth_runs/synth_0001/orfs_reports/sky130hd/TopModule/base/6_finish.rpt",
+  "power_uw": "workspace/case_conwaylife_reference_3p5ns/synth_runs/synth_0001/orfs_reports/sky130hd/TopModule/base/6_finish.rpt",
+  "power_mw": "workspace/case_conwaylife_reference_3p5ns/synth_runs/synth_0001/orfs_reports/sky130hd/TopModule/base/6_finish.rpt",
+  "fmax_mhz": "workspace/case_conwaylife_reference_3p5ns/synth_runs/synth_0001/orfs_reports/sky130hd/TopModule/base/6_finish.rpt",
+  "worst_slack_ns": "workspace/case_conwaylife_reference_3p5ns/synth_runs/synth_0001/orfs_reports/sky130hd/TopModule/base/6_finish.rpt",
+  "clock_period_min_ns": "workspace/case_conwaylife_reference_3p5ns/synth_runs/synth_0001/orfs_reports/sky130hd/TopModule/base/6_finish.rpt",
+  "timing_met": "workspace/case_conwaylife_reference_3p5ns/synth_runs/synth_0001/orfs_reports/sky130hd/TopModule/base/6_finish.rpt",
+  "timing_corner": "platform config (sky130hd)"
+ },
+ "complete": true,
+ "missing_fields": [],
+ "parse_notes": [],
+ "_wall_sec": 120.2
+}

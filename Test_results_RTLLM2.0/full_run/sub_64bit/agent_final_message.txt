@@ -1,0 +1,10 @@
+`sub_64bit` is written, passes its own testbench and synthesizes cleanly. The self-test is my own, so I haven't had a second reading of the spec on this design.
+
+- **RTL:** `sub_64bit.v` is purely combinational. It computes `result = A - B`. It sets `overflow = (A[63]^B[63]) & (A[63]^result[63])`, so overflow is set when the operand signs differ and the result's sign differs from A's.
+- **Lint:** Verilator lint was clean.
+- **Self-test (`sub_64bit_tb.v`, Icarus):** it printed `TEST PASSED`.
+  - The checks cover positive and negative overflow, `0 - MIN`, equal operands, and MIN/MAX boundary cases, plus 20,000 random and biased vectors.
+  - The expected overflow comes from a 65-bit sign-extended subtraction, which is independent of the RTL's formula. Outputs are also checked for X.
+  - There is no clock, so reset, back-to-back and mid-operation cases don't apply.
+  - I did not measure code coverage.
+- **Synthesis:** sky130hd, stopped at the synth stage (`max_stage="synth"`) and run in bypass constraints mode. Run `synth_0001` completed with an area of 4065.15 µm² and 612 cells. There is no timing data from this run, because I didn't run place-and-route and the design has no clock. The log's `port 'clk' not found` warning comes from that.

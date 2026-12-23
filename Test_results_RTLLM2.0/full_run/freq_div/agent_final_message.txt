@@ -1,0 +1,9 @@
+`freq_div` is written, simulates clean, and synthesizes. Synthesis came out at 610.59 µm² and 53 cells on sky130hd.
+
+- **RTL:** `freq_div.v` has active-high asynchronous reset. `CLK_50` toggles every clock. `CLK_10` toggles when `cnt_10` reaches 4. `CLK_1` toggles when `cnt_100` reaches 49. Verilator lint was clean.
+- **Self-test:** `freq_div_tb.v` passed (`TEST PASSED`, sim_0001). It compares all three outputs every cycle against a reference model written from the spec text, and it fails on X values. It also checks:
+  - the CLK_10 period is 10 clocks;
+  - the CLK_1 period is 100 clocks;
+  - a mid-run reset clears all outputs.
+- **Not covered:** I did not run coverage, and the reference model follows my own reading of the spec.
+- **Synthesis:** synth_0001 (stopped at `synth`) completed with the area and cell count above. I used `constraints_mode="bypass"`, and the design has no port named `clk`. So no timing was analysed, and slack and Fmax are not available.

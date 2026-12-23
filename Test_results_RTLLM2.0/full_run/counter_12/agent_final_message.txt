@@ -1,0 +1,12 @@
+`counter_12` is written, passes its own simulation and lints clean, and synthesizes to 216.46 µm² (24 cells) on sky130hd.
+
+- **RTL:** `counter_12.v` has the ports from the spec: `rst_n`, `clk`, `valid_count` and a 4-bit `out`. The reset is asynchronous and active low, which the spec didn't pin down. The counter increments when `valid_count` is 1, wraps from 11 back to 0, and holds when `valid_count` is 0.
+- **Lint:** the Verilator lint came back clean.
+- **Self-test:** `counter_12_tb.v` checks every cycle against a reference model and printed TEST PASSED (`sim_0001`). It covers:
+  - zero-idle counting through two wraps;
+  - pausing and resuming;
+  - an asynchronous reset mid-count;
+  - 200 cycles of random `valid_count`.
+  Unknown (X) outputs are flagged as failures.
+- **Synthesis:** `synth_0001` completed through the synth stage only. There is no timing, power or place-and-route data. The 24-cell figure is the count the run reported.
+- **Not verified:** the hidden testbench might expect a synchronous reset, which would behave differently if `rst_n` is asserted between clock edges. I did not measure code coverage or run formal checks.

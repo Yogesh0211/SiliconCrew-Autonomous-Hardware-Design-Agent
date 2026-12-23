@@ -1,0 +1,12 @@
+`multi_pipe_8bit` is written, passes its own testbench, and synthesizes cleanly on sky130hd. I stopped synthesis at the `synth` stage, as the flow said, so there is no place-and-route or timing result.
+
+- **RTL:** `multi_pipe_8bit.v` has the exact ports from the spec and an async active-low reset.
+  - The enable runs through a 4-bit shift register, and `mul_en_out` is its top bit.
+  - `mul_a` and `mul_b` are registered only when `mul_en_in` is high.
+  - The eight shifted partial products are added in four pair-sum registers, then summed into `mul_out_reg`.
+  - `mul_out` is `mul_out_reg` when `mul_en_out` is high, and 0 otherwise.
+- **Lint:** clean (Verilator).
+- **Self-test (`multi_pipe_8bit_tb.v`):** passed, 207 output checks, no X on the outputs. It covers a 100-cycle back-to-back burst with random operands, then random enable gaps, the 255×255 and 0×255 corners, one isolated 13×17 = 221 transaction, and a reset in the middle of an operation.
+- **Synthesis (`synth_0001`):** completed. Area is 4559.37 µm² and the cell count is 404. Timing, power and equivalence were not run because the flow was stopped at synth.
+
+**Latency:** `mul_en_out` rises 4 clocks after `mul_en_in`, but the product register is ready after 3. An isolated transaction therefore reads correctly. In back-to-back streaming, though, the product shown when `mul_en_out` is high belongs to a newer input than the enable does. I followed the spec's structure literally, which causes this. The testbench's expected values come from my own model of the pipeline, not an independent reference. I did not run the independent-oracle review or measure code coverage. If a hidden testbench expects different alignment, that is the likeliest place for a mismatch.

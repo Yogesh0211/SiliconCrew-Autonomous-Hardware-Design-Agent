@@ -1,0 +1,6 @@
+`signal_generator` is written, simulates correctly against my own model, and synthesizes cleanly on sky130hd.
+
+- **RTL:** `signal_generator.v` has ports `clk`, `rst_n` and `wave[4:0]`. It follows the spec's state machine, with an async active-low reset that clears `state` and `wave`. Verilator lint is clean.
+- **Self-test:** `signal_generator_tb.v` printed TEST PASSED (sim_0001, Icarus). It compares `wave` every cycle for 300 cycles against an independent model I wrote from the spec. Output checks are guarded with `$isunknown`. It covers the one-extra-cycle hold at 0 and 31 and one async reset in the middle of operation.
+- **Not verified:** I did not run coverage or a separate independent oracle, so the only reference is my own reading of the spec. The test doesn't explicitly check the first count after reset on its own. The model covers it, but that is a weaker check than a dedicated one.
+- **Synthesis:** synth_0001 (sky130hd, synth only) completed with area 352.84 µm² and 31 cells. Timing, power and equivalence checks were skipped because the run stopped at synthesis.

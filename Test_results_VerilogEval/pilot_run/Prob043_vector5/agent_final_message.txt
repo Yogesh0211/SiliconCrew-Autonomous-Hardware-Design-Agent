@@ -1,0 +1,5 @@
+`TopModule` is written, passes its self-test and synthesizes cleanly on sky130hd.
+
+- **RTL:** `TopModule.sv` is combinational with ports a, b, c, d, e and `out[24:0]`. Each bit is `out[24-5*i-j] = ~(x_i ^ x_j)`, with x = [a,b,c,d,e]. Lint (Verilator) is clean.
+- **Self-test:** `TopModule_tb.sv` checks all 32 input combinations against all 25 outputs with `!==`, and it printed TEST PASSED. This is an exhaustive check, but I wrote the expected-value expression myself from the spec's ordering. I did not get an independent second reading of the spec.
+- **Synthesis:** `synth_0001` (sky130hd, max_stage=synth, bypass constraints) completed with area 272.76 µm² and 31 cells. There is no timing data because the design has no clock and the run stopped at synth.

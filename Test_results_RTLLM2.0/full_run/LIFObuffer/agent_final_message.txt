@@ -1,0 +1,20 @@
+`LIFObuffer` is written, passes my own simulation and lint, and synthesizes cleanly on sky130hd.
+
+- **RTL:** `LIFObuffer.v`, with the spec's exact ports. Everything happens on the Clk rising edge and only when EN is high, including reset.
+  - Reset sets SP to 4, clears all four memory entries and sets dataOut to 0.
+  - A write (RW=0) when the buffer isn't full stores dataIn and decrements SP.
+  - A read (RW=1) when the buffer isn't empty loads dataOut, clears that entry and increments SP.
+  - EMPTY is SP==4 and FULL is SP==0.
+- **Lint:** Verilator is clean after I narrowed one array-index width.
+- **Self-test:** `LIFObuffer_tb.v` printed TEST PASSED (sim_0001, Icarus). It covers:
+  - push to full, with a further push ignored
+  - pops in LIFO order down to empty, with a further pop ignored
+  - ops ignored while EN is low
+  - reset in the middle of operation
+  - X checks on the outputs
+
+  I did not measure code coverage, and I did not get a second reading of the spec from an independent oracle.
+- **Synthesis:** completed (synth_0001, sky130hd, synth stage only), area 1199.9 um², 92 cells. There is no timing result because the flow stopped after synthesis.
+- **Residual risk:** I read the spec literally on two points, and a hidden testbench could expect either one differently.
+  - Reset only takes effect when EN is high.
+  - EMPTY and FULL follow the current SP, so they update in the same cycle as the push or pop. A reference that registers the flags from the old SP would show them one cycle later.

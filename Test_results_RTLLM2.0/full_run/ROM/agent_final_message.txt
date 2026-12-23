@@ -1,0 +1,8 @@
+The `ROM` module is written, passes my self-test, and synthesizes cleanly. Synthesis gives an area of 158.9 µm² and 20 cells.
+
+- **RTL:** `ROM.v` is a 256×16 combinational ROM. `mem[0..3]` hold A0A0, B1B1, C2C2 and D3D3, and every other location is 0. The output is `dout = mem[addr]`.
+- **Lint:** clean under Verilator.
+- **Self-test:** `ROM_tb.v` reads all 256 addresses and checks each against the expected value. It treats any unknown (X) output as a failure. It printed `TEST PASSED`.
+- **Synthesis:** `synth_0001` completed on sky130hd, stopping at the synth stage. I used bypass constraints because the design has no clock. Timing, power and equivalence checks were skipped because this was a partial flow.
+
+The spec only fixes locations 0–3 and says the rest "can be initialized as needed", so I chose 0 for them. If the hidden testbench expects different values elsewhere, it will fail on those addresses.

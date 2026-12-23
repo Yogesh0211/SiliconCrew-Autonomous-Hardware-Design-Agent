@@ -1,0 +1,12 @@
+The `edge_detect` module is written, passes my own testbench, and synthesizes on sky130hd. Synthesis stopped at the synth stage, so there are no timing, power or place-and-route results.
+
+- **RTL:** `edge_detect.v`, with ports `clk`, `rst_n`, `a`, `rise` and `down`. It keeps one register for the previous value of `a`. `rise` and `down` are registered: one cycle after `a` goes 0→1, `rise` pulses for a cycle, and one cycle after 1→0, `down` pulses for a cycle. All registers clear on an asynchronous active-low reset.
+- **Lint:** verilator reported it clean.
+- **Self-test:** `edge_detect_tb.v` printed `TEST PASSED` (run `sim_0001`). It checks:
+  - a rise and a fall, each producing a single-cycle pulse;
+  - fast toggling of `a`;
+  - a reset in the middle of operation.
+
+  The testbench is my own, so it shares my reading of the spec, and I did not run an independent reference or measure code coverage.
+- **Synthesis:** run `synth_0001` completed. Area is 90.09 µm² and the cell count is 5.
+- **Reading of the spec:** the spec says the outputs are set "on the next clock" after the edge, so I made them registered. If the hidden testbench expects combinational outputs, the timing would differ by a cycle.

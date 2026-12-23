@@ -1,0 +1,8 @@
+`pulse_detect.v` is written, lints clean, passes my own testbench, and synthesizes on sky130hd. Synthesis came out at 91.34 µm² and 6 cells.
+
+- **Behavior:** `data_out` is a registered output. It goes high on the clock edge that samples the final 0 of a 0,1,0 sequence, so `01010` gives `00101`. A longer high such as 0,1,1,0 is not a pulse, and the design goes quiet until the input returns to 0. The spec doesn't settle that case. I read "0 to 1 to 0 (3 cycles)" as exactly one cycle high.
+- **Self-test:** `pulse_detect_tb.v` printed `TEST PASSED` on the second run. The first run failed on exactly that 0,1,1,0 case, which I fixed in the RTL. The testbench checks a 24-bit pattern against a separate reference model. It also checks X outputs, and it checks reset output at reset and one cycle after. I did not measure code coverage. The hidden testbench may expect different output timing, such as a one-cycle-later output, and I can't check that.
+- **Lint:** Verilator lint is clean.
+- **Synthesis:** `synth_0001` completed with `max_stage="synth"` and the 10 ns constraint. There is no timing data because the flow stopped after synthesis.
+
+The RTL is in `pulse_detect.v`.

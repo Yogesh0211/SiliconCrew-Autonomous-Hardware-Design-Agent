@@ -1,0 +1,8 @@
+`TopModule` is written, passes its own test and synthesizes cleanly on sky130hd.
+
+- **RTL:** `TopModule.sv` has `input logic [7:0] in` and `output logic parity`, with `assign parity = ^in;`. It is purely combinational, with no clock or reset.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `TopModule_tb.sv` checks all 256 input values against an independently computed XOR. It also fails on unknown (X) outputs. The Icarus run `sim_0001` printed `TEST PASSED`.
+- **Synthesis:** `synth_0001` (sky130hd, stopped at the synth stage) completed. The area is 61.3 µm² and the cell count is 7. Timing, signoff and equivalence checks were skipped because the flow stopped at synthesis, and the design has no clock anyway.
+
+I did not run the hidden testbench or any code-coverage measurement. The design is a single XOR reduction, so I don't expect a gap there.

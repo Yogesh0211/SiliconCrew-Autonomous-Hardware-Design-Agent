@@ -1,0 +1,8 @@
+The barrel shifter is finished and passes its self-test and synthesis. I didn't run an independent reference, coverage measurement or timing analysis.
+
+- **RTL:** `barrel_shifter.v` has a `mux2X1` submodule and the top `barrel_shifter`. It has three mux stages that shift by 4, 2 and 1, controlled by `ctrl[2]`, `ctrl[1]` and `ctrl[0]`, and every vacated MSB is filled with 0.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `barrel_shifter_tb.v` ran under Icarus and printed TEST PASSED. It checks all 256 inputs against all 8 shift amounts (2048 cases) against `in >> ctrl`, and fails on any unknown output. The testbench computes the expected value with a plain `>>`, not from the RTL. The design is purely combinational, so there are no reset or back-to-back concerns.
+- **Synthesis:** the sky130hd run `synth_0001` stopped after the synthesis stage (`max_stage="synth"`) and completed. It reports 285.27 µm² of area and 38 cells.
+
+The design has no clock, so I ran synthesis with `constraints_mode="bypass"`. The constraints stage logged "port 'clk' not found", and the run has no timing or power data. Place-and-route was not run.

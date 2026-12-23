@@ -1,0 +1,11 @@
+The traffic light controller is written and passes my own testbench. Synthesis completed, but the late-request behavior doesn't match the spec's prose.
+
+- **RTL:** `traffic_light.v` follows the recommended design track: the `idle`, `s1_red`, `s3_green` and `s2_yellow` states, a down-counter `cnt`, registered `red`/`yellow`/`green` outputs, and `clock = cnt`. Verilator lint is clean.
+- **Self-test:** `traffic_light_tb.v` passes (`sim_0003`, Icarus). It checks:
+  - **Reset:** the async reset state, and a reset in the middle of operation.
+  - **Normal cycle:** green is 60 cycles, yellow is 5, and red is 10.
+  - **Early request:** a pass request early in green leaves 10 cycles of green.
+  - **Request in red:** holding the request during red has no effect (it's printed, not asserted).
+- **Late request:** a pass request when `clock` is 6 reloads `cnt` to 10, so green runs 10 more cycles instead of staying unchanged. The design track says to set the counter to 10 whenever `pass_request` and green are both active, and I followed it. My test asserts this behavior, so it passes by construction. If the hidden testbench expects green to stay unchanged below 10, this will fail.
+- **Synthesis:** `synth_0001` (sky130hd, synth only) completed with a design area of 771.99 µm² and 65 cells. No timing data exists because the run stopped at synth.
+- **Not verified:** there is no independent reference model, no measured code coverage, no gate-level simulation, and no place-and-route.

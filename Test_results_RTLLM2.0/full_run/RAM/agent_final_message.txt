@@ -1,0 +1,18 @@
+`RAM.v` is written and passes my self-test. Synthesis completed with an area of 17963.48 µm² and 1401 cells (sky130hd, synthesis stage only).
+
+- **Port widths:** The spec contradicts itself on widths. Its array declaration doesn't match "depth 8, width 6". I followed the original RTLLM port convention, where the address ports are `DEPTH` (8) bits wide and the data ports are `WIDTH` (6) bits wide. The memory is a 64-entry × 6-bit array, so only the low 6 address bits are used. Verilator lint passed with four warnings: two about the 8-bit address indexing the 64-entry array, and two about the unused upper address bits. If the hidden testbench expects different address widths, it will mismatch. I could not check that.
+- **Behaviour:**
+  - Reset is asynchronous and active-low, and clears the memory and `read_data`.
+  - A write happens on the clock edge when `write_en` is 1.
+  - `read_data` is registered. It holds `mem[read_addr]` when `read_en` is 1 and goes to 0 when `read_en` is 0.
+- **Self-test:** `RAM_tb.v` printed TEST PASSED (sim_0001, Icarus). It covers:
+  - reading zeros after reset;
+  - writing and reading all 8 addresses;
+  - `read_en` low clearing the output;
+  - a same-cycle read and write to the same address, which returns the old data;
+  - an asynchronous reset in mid-operation.
+
+  Outputs were checked for X/Z. I did not run coverage measurement, an independent oracle or formal checks.
+- **Synthesis:** The run (synth_0001) finished. No timing numbers exist because I stopped at the synthesis stage.
+
+The area is large because the reset clears all 64 entries, which turns the memory into flip-flops. The spec requires that reset behaviour, so I kept it.

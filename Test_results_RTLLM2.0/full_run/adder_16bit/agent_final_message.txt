@@ -1,0 +1,7 @@
+The 16-bit adder is written, lints clean, passes its self-test and synthesizes on sky130hd.
+
+- **RTL:** `adder_16bit.v` holds an `adder_8bit` submodule, instantiated twice with the carry chained from the low byte to the high byte. The top module `adder_16bit` has the ports `a[15:0]`, `b[15:0]`, `Cin`, `y[15:0]` and `Co`.
+- **Lint:** Verilator reported no findings.
+- **Self-test:** `adder_16bit_tb.v` passed under Icarus (`TEST PASSED`). It checks 5 directed cases (all zeros, 0xFFFF+0xFFFF+1, carry propagation across the byte boundary, overflow to `Co`) plus 20,000 random vectors against `a + b + Cin`. Any X in the outputs counts as a failure. The reference is a plain Verilog add, written from the spec rather than taken from the RTL. I did not run the independent-oracle review or measure code coverage.
+- **Synthesis:** `synth_0001` completed through the synth stage only (`max_stage=synth`). The design has no clock, so I used `constraints_mode="bypass"`. Timing was not analysed, and place-and-route did not run.
+- **Area and cells:** 651.9 µm² and 80 cells.

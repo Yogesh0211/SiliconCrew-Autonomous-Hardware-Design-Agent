@@ -1,0 +1,15 @@
+The `pe` module is written, passes its own simulation test, and synthesizes on sky130hd. Synthesis stopped at the `synth` stage, as the task specified, so there is no timing, power or place-and-route data.
+
+- **RTL:** `pe.v` has a 32-bit accumulator `c` with an asynchronous reset. On `posedge clk or posedge rst`, `c` clears to 0 on reset and otherwise updates to `c + a*b`, truncated to 32 bits. The ports are `clk`, `rst`, `a[31:0]`, `b[31:0]` and `c[31:0]`.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `pe_tb.v` compares `c` against a reference model on 300 cycles of directed and random operands. It includes the overflow case `0xFFFFFFFF * 0xFFFFFFFF` and an asynchronous reset in the middle of the run. It also fails if `c` is X. It printed `TEST PASSED` on Icarus (`sim_0003`).
+- **Testbench errors on the way:** The first run failed to compile because I had named a variable `ref`, which is a SystemVerilog keyword. The second run failed because the testbench did not model the clock edge right after the mid-run reset. Both were testbench bugs, and the RTL did not change.
+- **Synthesis:** Run `synth_0001` completed with area 16256.8 µm² and 1433 cells.
+
+Not covered:
+- **Coverage:** I did not measure code coverage or run a second, independent check of the spec.
+- **Timing:** The area figure is a synthesis estimate only. A 32×32 multiplier plus an adder in a single cycle may not meet the 10 ns clock target, and I did not check.
+
+Files are in the `bench_rtllm_pe_full_run` session:
+- `pe.v`
+- `pe_tb.v`

@@ -1,0 +1,8 @@
+`comparator_3bit` is written, passes its self-test and synthesizes on sky130hd. Synthesis came out at 83.83 µm² and 11 cells.
+
+- **RTL:** `comparator_3bit.v` has the exact ports from the spec. It uses three combinational compares: `A > B`, `A == B` and `A < B`.
+- **Lint:** the linter ran clean (Verilator).
+- **Self-test:** `comparator_3bit_tb.v` checks all 64 input pairs against `>`, `==` and `<`. It fails on any X/Z output. Run `sim_0001` printed TEST PASSED under Icarus.
+- **Synthesis:** `synth_0001` completed with `max_stage="synth"`. I used `constraints_mode="bypass"` because the design has no clock. There is no timing data, since this was a synth-only run. Place and route were skipped, and so were the equivalence and signoff checks.
+
+I did not measure code coverage. The testbench covers the whole input space, so I see little risk. The one risk left is a mismatch between my reading of the spec and the hidden testbench's.

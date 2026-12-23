@@ -1,0 +1,7 @@
+The ROM is written, passes lint and simulation, and synthesizes cleanly.
+
+- **RTL:** `ROM.v` has the top module `ROM` with `addr[7:0]` in and `dout[15:0]` out. It uses `reg [15:0] mem [0:255]`, preloaded in an `initial` block, and reads it in an `always @(*)` block. Locations 0–3 hold A0A0, B1B1, C2C2 and D3D3. I set every other location to 0, since the spec leaves them open.
+- **Lint:** the Verilator lint was clean.
+- **Self-test:** `ROM_tb.v` checks all 256 addresses, ascending and then descending, against an independent expected-value function. It also flags any X on `dout`. It printed TEST PASSED (`sim_0001`, Icarus).
+- **What the test doesn't cover:** I did not run measured code coverage. Locations 4–255 are only checked against the 0 I chose, because the spec doesn't define them.
+- **Synthesis:** `synth_0001` (sky130hd, synth stage only) completed with area 158.9 um² and 20 cells. I ran it with `constraints_mode="bypass"`, and the log warns that port `clk` isn't found. The design has no clock, so it had no timing to check. No timing, power or equivalence results exist because the flow stopped at synthesis.

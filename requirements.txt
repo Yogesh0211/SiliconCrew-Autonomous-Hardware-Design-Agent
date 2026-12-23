@@ -1,0 +1,53 @@
+langchain>=1.2.10,<2.0.0
+langchain-core>=1.2.0,<2.0.0
+langchain-google-genai>=4.2.1,<5.0.0
+google-genai>=1.54.0,<1.60.0
+langchain-openai>=1.1.10,<2.0.0
+langchain-anthropic>=1.3.4,<2.0.0
+langgraph>=1.0.10,<2.0.0
+langgraph-checkpoint-sqlite>=2.0.11
+aiosqlite>=0.19.0
+# Durable checkpointer on hosted (Cloud SQL Postgres). Imported lazily only in
+# the postgres branch — self-host stays on sqlite and never needs these at
+# runtime (psycopg[binary] below is already present for the metadata store).
+langgraph-checkpoint-postgres>=2.0.0
+psycopg-pool>=3.2.0
+# 2.x: the SDK that speaks MCP 2026-07-28 (stateless: no initialize, no
+# Mcp-Session-Id) while still serving 2025-era clients. 1.x tops out at
+# protocol 2025-11-25. <3: the next major will break the handler API again —
+# raise deliberately, with a migration (mcp_server._build_server is the seam).
+mcp[cli]>=2.3,<3
+streamlit>=1.40.1
+gradio>=4.0.0
+fastapi>=0.109.0
+opentelemetry-api<1.46  # 1.46.0 changed _logs.get_logger(); fastapi 0.165.x telemetry calls the old signature and every request raises TypeError
+uvicorn[standard]>=0.27.0
+websockets>=12.0
+watchdog
+pyyaml
+python-dotenv
+rich
+matplotlib
+gdstk
+vcdvcd
+numpy
+cocotb
+cocotb-test
+pytest
+# Async test support: only tests decorated @pytest.mark.asyncio run as async
+# (asyncio_mode = strict in pytest.ini). Keeps the marker honest and silences
+# the PytestUnknownMarkWarning.
+pytest-asyncio>=1.0.0
+psycopg[binary]>=3.1.8
+google-cloud-storage
+google-cloud-kms
+google-cloud-run
+google-cloud-logging
+# Remote-MCP auth (hosted only): validate WorkOS-issued JWTs (RS256 via JWKS).
+# Standard JWT-verify library — no hand-rolled crypto. Unused in local/self-host.
+pyjwt[crypto]>=2.0.0
+# Codex agent runtime (optional, flag-gated by CODEX_ENABLED — see
+# src/agents/codex/). Lazily imported, so this is only needed when the flag is
+# on. Pin the verified SDK release so its generated app-server contracts stay
+# aligned with the adapter and event translation tests.
+openai-codex==0.144.4

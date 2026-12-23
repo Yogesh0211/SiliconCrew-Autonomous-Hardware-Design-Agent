@@ -1,0 +1,10 @@
+The 8-bit adder is written, passes my exhaustive self-test, and synthesizes cleanly. Final RTL is `adder_8bit.v`.
+
+- **Design:** a `full_adder` submodule is chained eight times as a ripple-carry adder. The top module `adder_8bit` has ports `a[7:0]`, `b[7:0]`, `cin`, `sum[7:0]` and `cout`.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `adder_8bit_tb.v` covers all 131,072 combinations of `a`, `b` and `cin`. It checks `{cout,sum} == a+b+cin` with `!==`. The Icarus run (`sim_0001`) printed `TEST PASSED`.
+- **Synthesis:** `synth_0001` (sky130hd, stopped at the synth stage) completed. It reports area 220.2 µm² and 16 cells.
+- **Not checked:**
+  - There is no timing or power data, because the flow stopped at synth and the design has no clock.
+  - I ran synthesis with `constraints_mode="bypass"`.
+  - I did not run gate-level simulation or an equivalence check.

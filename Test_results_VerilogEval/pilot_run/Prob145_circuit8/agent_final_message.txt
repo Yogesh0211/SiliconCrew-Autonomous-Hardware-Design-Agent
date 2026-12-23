@@ -1,0 +1,11 @@
+`TopModule.sv` is written, passes its self-test and synthesizes to 2 cells and 30.03 µm² on sky130hd.
+
+**What the waveform shows:** the circuit is two back-to-back latches, with no flip-flops.
+- `p` is a latch that follows `a` while `clock` is high and holds while it is low.
+- `q` is a latch that follows `p` while `clock` is low and holds while it is high.
+
+**Self-test:** `TopModule_tb.sv` replays the spec table from 55 ns to 190 ns and checks `p` and `q` at every 5 ns step. `$isunknown` guards the comparison so an unknown output counts as a failure. `run_simulation` on Icarus printed TEST PASSED.
+- **Not covered:** the 25–50 ns rows, where `q` is still unknown, are not checked. Only this one stimulus sequence was run.
+- **Lint:** the linter passed with two latch-inferred warnings, one each for `p` and `q`. They are intended.
+
+**Synthesis:** `synth_0001` (`max_stage=synth`, `constraints_mode=bypass`) completed. There is no timing data, since the flow stopped at synthesis. The log shows a harmless "port 'clk' not found" warning, because the design's clock port is named `clock`.

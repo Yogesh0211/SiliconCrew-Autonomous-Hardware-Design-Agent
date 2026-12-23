@@ -1,0 +1,141 @@
+{
+  "run_id": "synth_0002",
+  "dispatched_at": "2026-12-03T05:27:16.362515+00:00",
+  "timeout_sec": 3600,
+  "created_at": "2026-12-03T05:27:16.364730+00:00",
+  "status": "completed",
+  "mode": "pd_retry",
+  "parent_run_id": "synth_0001",
+  "source_run_id": "synth_0001",
+  "retry_start_stage": "cts",
+  "retry_max_stage": "finish",
+  "orfs_overrides": {},
+  "current_stage": "finish",
+  "platform": "sky130hd",
+  "top_module": "demo_top",
+  "input_files": [
+    "demo_top.v"
+  ],
+  "spec_file": "demo_top_spec.yaml",
+  "requested_clock_period_ns": 10.0,
+  "effective_clock_period_ns": 10.0,
+  "clock_period_ns": 10.0,
+  "clock_source": "requested",
+  "constraints_note": null,
+  "sdc_time_unit": null,
+  "constraints_mode": "auto",
+  "utilization": 5,
+  "aspect_ratio": 1.0,
+  "core_margin": 2.0,
+  "pd_parameters": {
+    "utilization": 5,
+    "aspect_ratio": 1.0,
+    "core_margin": 2.0
+  },
+  "auto_checks": {
+    "constraints": "pass",
+    "signoff": "pass",
+    "equiv": "skip",
+    "timing": "skip"
+  },
+  "check_notes": "PD retry completed",
+  "stages": {
+    "constraints": {
+      "status": "completed",
+      "artifacts": {}
+    },
+    "synth": {
+      "status": "completed",
+      "artifacts": {}
+    },
+    "floorplan": {
+      "status": "completed",
+      "artifacts": {}
+    },
+    "place": {
+      "status": "completed",
+      "artifacts": {
+        "odb": "/home/claude/wt-main/tests/fixtures/retry_pd_workspace/synth_runs/synth_0002/orfs_results/sky130hd/demo_top/base/3_place.odb",
+        "sdc": "/home/claude/wt-main/tests/fixtures/retry_pd_workspace/synth_runs/synth_0002/orfs_results/sky130hd/demo_top/base/3_place.sdc"
+      }
+    },
+    "cts": {
+      "status": "completed",
+      "artifacts": {
+        "report": "/home/claude/wt-main/tests/fixtures/retry_pd_workspace/synth_runs/synth_0002/orfs_reports/sky130hd/demo_top/base/4_cts_final.rpt",
+        "odb": "/home/claude/wt-main/tests/fixtures/retry_pd_workspace/synth_runs/synth_0002/orfs_results/sky130hd/demo_top/base/4_cts.odb"
+      }
+    },
+    "grt": {
+      "status": "completed",
+      "artifacts": {
+        "odb": "/home/claude/wt-main/tests/fixtures/retry_pd_workspace/synth_runs/synth_0002/orfs_results/sky130hd/demo_top/base/5_1_grt.odb"
+      }
+    },
+    "route": {
+      "status": "completed",
+      "artifacts": {
+        "report": "/home/claude/wt-main/tests/fixtures/retry_pd_workspace/synth_runs/synth_0002/orfs_reports/sky130hd/demo_top/base/5_route_drc.rpt",
+        "odb": "/home/claude/wt-main/tests/fixtures/retry_pd_workspace/synth_runs/synth_0002/orfs_results/sky130hd/demo_top/base/5_route.odb"
+      }
+    },
+    "finish": {
+      "status": "completed",
+      "artifacts": {
+        "report": "/home/claude/wt-main/tests/fixtures/retry_pd_workspace/synth_runs/synth_0002/orfs_reports/sky130hd/demo_top/base/6_finish.rpt",
+        "netlist": "/home/claude/wt-main/tests/fixtures/retry_pd_workspace/synth_runs/synth_0002/orfs_results/sky130hd/demo_top/base/6_final.v"
+      }
+    }
+  },
+  "retry_prerequisites": {
+    "3_place.odb": "/home/claude/wt-main/tests/fixtures/retry_pd_workspace/synth_runs/synth_0002/orfs_results/sky130hd/demo_top/base/3_place.odb",
+    "3_place.sdc": "/home/claude/wt-main/tests/fixtures/retry_pd_workspace/synth_runs/synth_0002/orfs_results/sky130hd/demo_top/base/3_place.sdc"
+  },
+  "provenance": {
+    "repo_commit": "7ee854689f7bb8e88b8c7eb7ea33f68562bc4b27",
+    "orfs_image_digest": null,
+    "pdk": "sky130hd",
+    "iverilog_version": "12.0",
+    "num_cores": 4,
+    "prompt_version": null,
+    "prompt_sha": null,
+    "skills_loaded": null,
+    "skills_sha": null,
+    "skills_disabled": null,
+    "tool_set": null,
+    "context_edit": null
+  },
+  "docker_command": "fake",
+  "docker_success": true,
+  "docker_stdout_tail": "ok",
+  "docker_stderr_tail": "",
+  "netlist_path": "/home/claude/wt-main/tests/fixtures/retry_pd_workspace/synth_runs/synth_0002/orfs_results/sky130hd/demo_top/base/6_final.v",
+  "sim_contract": {
+    "schema_version": 1,
+    "mode": "post_synth",
+    "platform": "sky130hd",
+    "top": "demo_top",
+    "netlist": "synth_runs/synth_0002/orfs_results/sky130hd/demo_top/base/6_final.v",
+    "netlist_origin": "synthesis",
+    "stdcell_platform": "sky130hd",
+    "stdcell_manifest_version": null
+  },
+  "summary_metrics": {
+    "area_um2": null,
+    "cell_count": null,
+    "wns_ns": 0.05,
+    "tns_ns": null,
+    "power_uw": null,
+    "power_mw": null,
+    "fmax_mhz": null,
+    "worst_slack_ns": null,
+    "clock_period_min_ns": null,
+    "timing_met": null,
+    "timing_corner": "TT (typical)",
+    "timing_note": "fmax_mhz unavailable: this report carries neither an 'fmax =' line nor a 'worst slack max' line, and ORFS's clamped wns cannot stand in for the achieved frequency",
+    "metrics_schema_version": 3
+  },
+  "next_action": "Inspect stage summaries and continue tuning.",
+  "finished_at": "2026-12-03T05:27:16.365741+00:00",
+  "elapsed_sec": 0.0
+}

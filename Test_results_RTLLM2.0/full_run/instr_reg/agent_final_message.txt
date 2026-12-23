@@ -1,0 +1,7 @@
+`instr_reg` is written, lints clean, passes its own testbench and synthesizes. The testbench is my own and was not independently checked, so it only shows the RTL matches my reading of the spec.
+
+- **RTL:** `instr_reg.v`. Reset is active-low and synchronous. `fetch==01` loads `data` into `ins_p1`, `fetch==10` loads it into `ins_p2`, and any other value holds both. The outputs are `ins = ins_p1[7:5]`, `ad1 = ins_p1[4:0]` and `ad2 = ins_p2`.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `instr_reg_tb.v` printed TEST PASSED (`sim_0001`). It covers reset, both loads, hold on `fetch` of 00 and 11, reload of each register, and reset clearing both. Outputs are checked for X values.
+- **Not checked:** I did not measure code coverage or get a second reading of the spec. I also did not test reset taking effect while a fetch is active, other than at the first cycle.
+- **Synthesis:** sky130hd, stopped at the synth stage (`synth_0001`), completed with an area of 620.6 µm² and 62 cells. No place-and-route, timing or equivalence checks were run.

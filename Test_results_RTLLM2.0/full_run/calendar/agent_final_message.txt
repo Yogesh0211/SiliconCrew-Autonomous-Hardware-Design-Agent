@@ -1,0 +1,6 @@
+The `calendar` module is written, passes its self-test, and synthesizes. The RTL is in `calendar.v`.
+
+- **RTL:** Secs, Mins and Hours are three always blocks with an asynchronous active-high reset, as the spec describes. Lint (Verilator) was clean.
+- **Self-test:** `calendar_tb.v` printed "TEST PASSED" in `sim_0001`. It checks every cycle of two full days plus 100 more cycles against an independent expected-time model. It also checks the reset values and an asynchronous reset in the middle of counting.
+- **Synthesis:** The sky130hd run `synth_0001` with `max_stage="synth"` completed. Area is 942.15 µm² and the cell count is 97.
+- **Not checked:** Because the flow stopped at synthesis, there is no timing, power or gate-level simulation result. The testbench only drives reset at the start and once mid-run, so other reset timings are untested.

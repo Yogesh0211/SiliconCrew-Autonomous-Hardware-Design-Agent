@@ -1,0 +1,7 @@
+`serial2parallel.v` is written, passes my own testbench and synthesizes on sky130hd. The testbench only checks my reading of the spec, so a mismatch with the hidden testbench is still possible.
+
+- **RTL:** `serial2parallel.v` has a 4-bit counter and an 8-bit shift register that takes bits MSB first. Once 8 valid bits are in (counter at 8), the next clock edge latches `dout_parallel` and sets `dout_valid` to 1 for one cycle. Any `din_serial` in that cycle is ignored, and the next group starts after it. Reset is asynchronous and active low.
+- **Lint:** clean under Verilator.
+- **Self-test:** `serial2parallel_tb.v` passes under Icarus (prints "TEST PASSED"). It sends three bytes (A5, 3C, F0) with `din_valid` held high throughout, including the ignored cycle. It checks the data, that `dout_valid` is exactly one cycle wide, and that there is no gap between groups. I did not test mid-group reset, gaps in `din_valid`, or code coverage.
+- **Timing ambiguity:** the spec's "next clock cycle" can be read two ways. I put `dout_valid` on the cycle after the counter reaches 8, which is two clock edges after the 8th bit is accepted. If the hidden testbench expects it one edge earlier, this will fail.
+- **Synthesis:** completed for `synth_0001` (sky130hd, synth stage only). Area is 875.84 µm² and the cell count is 58. No timing numbers exist because only the synth stage was run.

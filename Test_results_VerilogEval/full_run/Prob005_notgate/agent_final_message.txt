@@ -1,0 +1,7 @@
+`TopModule` is a NOT gate (`assign out = ~in;`). It passed lint and simulation, and synthesis completed.
+
+- **RTL:** `TopModule.sv`, with ports `in` (input) and `out` (output), both 1 bit and combinational, with no clock or reset.
+- **Lint:** the Verilator lint was clean.
+- **Self-test:** `TopModule_tb.sv` checks in=0, in=1 and in=0 again, and printed TEST PASSED (run `sim_0001`, Icarus). It only covers the two input values, which is the whole input space for a 1-bit gate. It checks results with `!==`, so an X output would also fail.
+- **Synthesis:** `synth_0001` completed (sky130hd, synth stage only). Area is 3.7536 µm² and the cell count is 1.
+- **Not run:** there is no timing result, since I stopped at synth. The design has no clock, so I used bypass constraints. The tool warned that port `clk` was not found, which is expected here.

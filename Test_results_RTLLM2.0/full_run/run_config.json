@@ -1,0 +1,19 @@
+{
+ "suite": "rtllm",
+ "agent": "llm",
+ "model": "frontier-llm",
+ "pilot": 0,
+ "ids": "ROM",
+ "all": false,
+ "limit": 0,
+ "seed": 7,
+ "parallel": 1,
+ "timeout": 1800,
+ "run_tag": "full_run",
+ "resume": true,
+ "baseline_only": false,
+ "dry_run": false,
+ "selected": [
+  "ROM"
+ ]
+}

@@ -1,0 +1,10 @@
+`multi_pipe_4bit` is written, passes my self-test, and synthesizes on sky130hd. The design is in `multi_pipe_4bit.v`.
+
+- **Design:** The multiplier has two register stages and an asynchronous active-low reset that clears all registers. Stage 1 registers `pp0+pp1` and `pp2+pp3`, where `pp[i]` is `mul_a<<i` when `mul_b[i]` is 1 and 0 otherwise. Stage 2 registers the sum of those two values into `mul_out`. Latency is 2 clock cycles. I read the spec as describing exactly this structure, so that reading is the main residual risk against the hidden testbench.
+- **Lint:** Verilator lint was clean.
+- **Self-test (`multi_pipe_4bit_tb.v`):** It passed with "TEST PASSED".
+  - It streams all 256 operand combinations back-to-back with no idle cycles and checks each result against `a*b` at 2-cycle latency.
+  - It checks the output is 0 during reset.
+  - It applies a mid-operation asynchronous reset and checks the output clears, then checks `15*15` still comes out as 225 afterward.
+  - It does not guard against X values, and I did not measure code coverage.
+- **Synthesis:** The run (`synth_0001`, sky130hd, stopped at the synth stage) completed with area 948.4 µm² and 74 cells. No timing, power or equivalence results exist, because the run stopped at synth.

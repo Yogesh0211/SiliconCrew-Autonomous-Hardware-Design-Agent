@@ -1,0 +1,10 @@
+`TopModule` reverses the byte order of the 32-bit input and passed my self-test and synthesis.
+
+- **RTL:** `TopModule.sv` is a single combinational assign, `out = {in[7:0], in[15:8], in[23:16], in[31:24]}`. It has ports `in` and `out`, both 32 bits, and no clock or reset. Lint (Verilator) came back clean.
+- **Self-test:** `TopModule_tb.sv` passed ("TEST PASSED" on Icarus). It checked 2000 vectors against an independently written expression:
+  - Four single-byte patterns.
+  - Random vectors.
+  - A fixed `12345678` to `78563412` check.
+  - An unknown-value guard on the output.
+- **Synthesis:** sky130hd, synth stage only, completed. The area is 240.23 µm² and the cell count is 32.
+- **Not done:** the run used bypass constraints, so there is no timing data. I did not run place and route, gate-level simulation or formal checks, and I did not measure code coverage. The risk is low for a pure wire permutation.

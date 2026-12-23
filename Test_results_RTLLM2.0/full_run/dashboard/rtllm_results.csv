@@ -1,0 +1,51 @@
+problem,category,size,clocked,passed,self_test_passed,failure_type,note,debug_iterations,testbench_edits,sims,cells,ref_cells,area_ratio,fmax_ratio,minutes,cost_usd
+JC_counter,sequential/control,medium,yes,yes,yes,,,0,0,1,65,65,1.0,1.0,0.75,0.085
+LFSR,sequential/control,small,yes,yes,yes,,,0,0,1,9,6,0.989,1.007,0.75,0.0882
+LIFObuffer,memory/fifo,medium,yes,yes,yes,,,1,0,1,92,94,0.975,,1.01,0.1338
+RAM,memory/fifo,medium,yes,yes,yes,,"Passed; 5x area because reference builds only 12 memory words, agent built all 256",0,0,1,1401,274,5.107,0.74,1.74,0.1114
+ROM,memory/fifo,small,no,yes,yes,,,0,0,1,20,18,1.283,,0.75,0.087
+accu,arithmetic/pipelined,medium,yes,yes,yes,,,0,0,1,112,102,1.281,0.966,0.9,0.2109
+adder_16bit,arithmetic/pipelined,small,no,yes,yes,,,0,0,1,80,32,1.48,,0.79,0.1983
+adder_32bit,arithmetic/pipelined,medium,no,yes,yes,,,0,0,1,227,249,0.803,,0.84,0.2037
+adder_8bit,arithmetic/pipelined,small,no,yes,yes,,,0,0,1,16,16,1.0,,0.76,0.0899
+adder_bcd,arithmetic/pipelined,small,no,yes,yes,,,0,0,1,25,25,1.0,,0.76,0.0906
+adder_pipe_64bit,arithmetic/pipelined,large,yes,no,yes,compile mismatch,"Benchmark quirk: hidden testbench sets parameters (DATA_WIDTH, STG_WIDTH) the spec never mentions",1,0,2,,891,,,1.06,0.1554
+alu,arithmetic/pipelined,large,no,yes,yes,,,0,0,1,1524,2094,0.765,,1.05,0.1345
+asyn_fifo,memory/fifo,medium,yes,no,yes,wrong behaviour,Spec contradicts itself (DEPTH 16 vs '4-bit Gray code for depth 8'); hidden test reports an error,0,0,1,349,317,0.996,,1.07,0.1443
+barrel_shifter,combinational,small,no,yes,yes,,,0,0,1,38,36,0.974,,0.76,0.0911
+calendar,sequential/control,medium,yes,yes,yes,,,0,0,1,97,97,1.0,,0.77,0.0918
+clkgenerator,sequential/control,small,no,yes,yes,,,0,0,1,2,2,1.0,,0.77,0.0892
+comparator_3bit,arithmetic/pipelined,small,no,yes,yes,,,0,0,1,11,11,1.0,,0.82,0.0834
+comparator_4bit,arithmetic/pipelined,small,no,yes,yes,,,0,0,1,20,21,0.978,,0.85,0.0899
+counter_12,sequential/control,small,yes,yes,yes,,,0,0,1,24,24,1.0,1.0,0.78,0.0891
+div_16bit,arithmetic/pipelined,large,no,yes,yes,,,0,0,1,1581,5108,0.316,,0.9,0.0953
+edge_detect,sequential/control,small,yes,yes,yes,,,0,0,1,5,5,1.0,1.0,0.86,0.1039
+fixed_point_adder,arithmetic/pipelined,large,no,yes,yes,,,0,0,1,1004,1004,1.0,,0.88,0.1117
+fixed_point_substractor,arithmetic/pipelined,large,no,yes,yes,,,0,0,1,380,656,0.576,,0.89,0.1068
+float_multi,arithmetic/pipelined,large,yes,yes,no,,,0,0,1,6992,,,,3.3,0.1571
+freq_div,sequential/control,medium,yes,yes,yes,,,0,0,1,53,53,1.0,,0.83,0.0999
+freq_divbyeven,sequential/control,small,yes,yes,yes,,,0,0,1,12,12,1.0,1.0,0.79,0.0941
+freq_divbyfrac,sequential/control,small,yes,no,yes,wrong behaviour,Half-cycle off: fractional divider output edges don't match expected timing,0,0,1,19,25,0.787,0.99,0.99,0.1177
+freq_divbyodd,sequential/control,small,yes,no,yes,wrong behaviour,Half-cycle off: odd divider needs both clock edges; output edges land half a cycle early/late,0,4,3,34,22,1.311,0.823,1.38,0.2123
+fsm,fsm,small,yes,yes,yes,,,0,0,1,12,18,0.954,,0.88,0.103
+instr_reg,sequential/control,small,yes,yes,yes,,,0,0,1,62,36,0.919,1.446,0.9,0.0967
+multi_16bit,arithmetic/pipelined,large,yes,yes,yes,,,0,1,1,572,585,0.982,1.0,12.81,0.1128
+multi_8bit,arithmetic/pipelined,large,no,yes,yes,,,0,0,1,429,429,1.0,,0.77,0.088
+multi_booth_8bit,arithmetic/pipelined,medium,yes,yes,yes,,,1,1,2,208,,,,1.59,0.1738
+multi_pipe_4bit,arithmetic/pipelined,medium,yes,yes,yes,,,0,0,1,74,72,1.007,1.0,0.87,0.1062
+multi_pipe_8bit,arithmetic/pipelined,large,yes,yes,yes,,,0,2,2,404,402,0.934,0.791,1.19,0.1692
+parallel2serial,sequential/control,small,yes,yes,yes,,,0,1,1,13,13,1.0,1.0,0.87,0.1049
+pe,arithmetic/pipelined,large,yes,yes,yes,,,0,2,3,1433,1433,1.0,1.0,1.01,0.1487
+pulse_detect,fsm,small,yes,no,yes,wrong behaviour,One cycle late: spec example puts the output on the cycle the pulse ends; agent registered it,0,2,3,6,10,0.652,1.165,1.05,0.1472
+radix2_div,arithmetic/pipelined,medium,yes,yes,yes,,,2,0,2,330,297,1.038,1.066,13.5,0.2124
+right_shifter,sequential/control,small,yes,yes,yes,,,0,1,2,8,8,1.0,1.0,0.82,0.1095
+ring_counter,sequential/control,small,yes,no,yes,wrong behaviour,"Reset timing: spec doesn't say sync or async; agent used sync reset, hidden test checks the first clock edge during reset",0,0,1,16,9,1.024,0.961,0.75,0.0855
+sequence_detector,fsm,small,yes,yes,yes,,,0,0,1,10,14,0.925,0.848,0.87,0.1054
+serial2parallel,sequential/control,medium,yes,yes,yes,,,0,0,1,58,57,1.012,1.028,0.98,0.1137
+signal_generator,fsm,small,yes,yes,yes,,,0,0,1,31,46,0.752,1.029,0.86,0.0997
+square_wave,sequential/control,medium,yes,yes,yes,,,0,0,1,59,68,0.938,0.902,0.8,0.0935
+sub_64bit,arithmetic/pipelined,large,no,yes,yes,,,0,0,1,612,612,1.0,,0.8,0.0949
+synchronizer,sequential/control,medium,yes,yes,yes,,,0,2,2,15,,,,0.98,0.1223
+traffic_light,fsm,medium,yes,yes,yes,,,0,2,3,65,69,0.943,1.018,4.48,0.1756
+up_down_counter,sequential/control,medium,yes,yes,yes,,,0,0,1,128,166,0.847,0.886,0.78,0.0872
+width_8to16,sequential/control,medium,yes,yes,yes,,,0,2,2,56,56,1.0,0.993,4.22,0.1274

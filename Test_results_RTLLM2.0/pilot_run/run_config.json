@@ -1,0 +1,27 @@
+{
+ "suite": "rtllm",
+ "agent": "llm",
+ "model": "frontier-llm",
+ "pilot": 2,
+ "ids": "",
+ "all": false,
+ "limit": 0,
+ "seed": 7,
+ "parallel": 2,
+ "timeout": 1800,
+ "run_tag": "pilot_run",
+ "resume": false,
+ "baseline_only": false,
+ "dry_run": false,
+ "selected": [
+  "comparator_3bit",
+  "radix2_div",
+  "barrel_shifter",
+  "pulse_detect",
+  "sequence_detector",
+  "RAM",
+  "ROM",
+  "freq_divbyeven",
+  "serial2parallel"
+ ]
+}

@@ -1,0 +1,20 @@
+`radix2_div` is written, passes my self-test, and synthesizes cleanly on sky130hd. The self-test used my own reference model, not an independent oracle.
+
+- **RTL:** `radix2_div.v` has the exact spec ports. Lint passed with only style warnings: similar names, and unused low bits of the saved operands and one bit of the subtract mux.
+- **Self-test:** `radix2_div_tb.v` printed "TEST PASSED (3865 ops)", with no X on any checked output. It compares each result against Verilog's built-in `/` and `%` on both unsigned and signed operands. It also covers:
+  - edge values such as 0, 127, 128 and 255;
+  - a divisor larger than the dividend;
+  - `res_valid` clearing after `res_ready`;
+  - a reset in the middle of an operation.
+- **Synthesis:** `synth_0001` completed in sky130hd (synthesis only, no place and route). Area is 2597.49 µm² with 330 cells. No timing data was produced at this stage.
+
+The sequence follows the spec. A start needs `opn_valid` high, `res_valid` low and no operation in progress. The counter then runs 1 to 8, and `res_valid` goes high when it reaches 8. The result is {remainder, quotient}, with signs restored as in the usual signed-division scheme.
+
+My first version failed, because I followed the spec's "shift the absolute dividend left by one" literally. That left the quotient's top bit uncompared. I changed it to load the absolute dividend unshifted and run 8 identical subtract steps, which fixed it. That makes the internal shift-register layout differ from the spec's wording, but the ports and cycle timing are unchanged.
+
+Not verified:
+- Divide by zero.
+- Signed -128 / -1, which overflows 8 bits. I excluded it from the test.
+- Back-to-back requests with no idle cycle.
+- Code coverage, which I did not measure.
+- Cycle timing against the hidden testbench. The latency is 9 cycles after the start clock edge, which I expect to match the reference design but did not check against it.

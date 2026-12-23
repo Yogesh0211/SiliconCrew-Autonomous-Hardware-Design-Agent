@@ -1,0 +1,8 @@
+The `fsm` module in `fsm.v` passes its self-test and synthesizes cleanly.
+
+- **Design:** it is a Mealy FSM with five states that detects 10011 with overlap, so 1,0,0,1,1,0,0,1,1 gives MATCH at the 5th and 9th inputs. `RST` is an asynchronous active-high reset that clears the state. `MATCH` is combinational (`~RST & state==S4 & IN`), so it rises in the same cycle as the last 1. The spec's wording on reset ("on every change in IN or positive edge of CLK or RST") is ambiguous. I chose an asynchronous reset because of that wording.
+- **Lint:** Verilator reports it clean.
+- **Self-test:** `fsm_tb.v` ran and printed `TEST PASSED`. It drives a directed 10011 10011 stream and then 388 random bits. It compares `MATCH` against a shift-register reference (checked with `!==`, so X values fail) and saw 14 matches. It also checks that an asynchronous reset in the middle of a pattern clears `MATCH`.
+- **Synthesis:** sky130hd, synth stage only (`synth_0001`), completed with area 182.68 µm² and 12 cells. Timing was not measured because the run stopped at synthesis.
+
+The testbench does not check against an independent reference, and I did not measure code coverage. The hidden testbench may expect different reset or timing behaviour from what I chose.

@@ -1,0 +1,6 @@
+`div_16bit` is written, passes my self-test and synthesizes on sky130hd. The synthesis run is `synth_0001`, which stopped after synth (`max_stage="synth"`), so there are no timing, power or place-and-route results.
+
+- **RTL:** `div_16bit.v` is a combinational restoring divider with the spec's two always blocks. The first latches `a_reg` and `b_reg`, and the second runs the 16-step compare/subtract loop. Verilator lint was clean.
+- **Self-test:** `div_16bit_tb.v` (sim `sim_0001`) printed `TEST PASSED (20006 vectors)`. It covers 6 hand-picked corner cases (0, B=1, B=255, A<B, A=B, 0xFFFF) and 20000 random vectors. Each result is compared against Verilog's own `/` and `%`, with an X check. I did not use an independent oracle or measure code coverage.
+- **Not verified:** B=0 is untested. With B=0 the quotient comes out as all ones and the remainder is whatever the loop leaves, because the spec doesn't define that case.
+- **Synthesis:** completed in about 18 seconds. Area is 11230.77 um², with 1581 cells. I used `constraints_mode="bypass"`, and the log shows `port 'clk' not found`, which is expected for a design with no clock.

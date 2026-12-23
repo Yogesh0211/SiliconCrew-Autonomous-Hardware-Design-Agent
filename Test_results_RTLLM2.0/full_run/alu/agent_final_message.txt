@@ -1,0 +1,18 @@
+The `alu` RTL is in `alu.v`. It lints clean, passes my self-test and synthesizes. The self-test is mine and checks only the cases I wrote, so it doesn't show the design matches the hidden testbench.
+
+- **Self-test:** `alu_tb.v` passed (`TEST PASSED`) under Icarus, with no X-blind-pass warning. It covers:
+  - the arithmetic ops, including signed overflow on ADD and SUB and carry on ADDU;
+  - the logic ops, SLT and SLTU, all six shifts and LUI;
+  - the unknown-opcode case (`r` and `flag` are `z`).
+
+  I did not run a coverage measurement or an independent oracle.
+- **Synthesis:** sky130hd, synth stage only, completed. Area is 10846.65 µm² and the cell count is 1524. No timing was checked, because the design has no clock and I ran the synth stage only.
+
+Where the spec was ambiguous, I made these choices:
+- **`flag`:** it is a constant `1` when the opcode is SLT or SLTU, and `z` otherwise. The spec text says "set to 1", but it also calls `flag` "the result of slt". If the hidden testbench expects the actual comparison result, `flag` will be wrong for a false SLT or SLTU. The comparison itself is available in `r`.
+- **Shifts:** all six use `a[4:0]` as the shift amount, so SLL, SRL and SRA behave like their V variants.
+- **Flags:**
+  - `carry` is bit 32 of the 33-bit add/sub result.
+  - `negative` is `r[31]`.
+  - `overflow` is signed overflow on ADD and SUB only.
+  - `zero` is `r == 0`.

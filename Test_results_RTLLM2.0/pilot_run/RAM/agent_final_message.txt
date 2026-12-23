@@ -1,0 +1,14 @@
+The design is written and passes lint and my own simulation. Synthesis completed through the `synth` stage only (no place-and-route).
+
+- **RTL:** `RAM.v` is the final file. The top module is `RAM` with `WIDTH=6` and `DEPTH=8`.
+- **Behavior:**
+  - Reset is asynchronous and active-low. It clears both the memory and `read_data`.
+  - Writes happen when `write_en` is high.
+  - The read is registered. `read_data` takes the addressed word when `read_en` is high and is cleared to 0 when it is low.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `RAM_tb.v` printed `TEST PASSED` (sim_0001).
+  - **Checked:** zeroed contents after reset, writes to all 8 locations, read-back, `read_en` low giving 0, an asynchronous reset in the middle of operation, and a simultaneous read and write to the same address (the read returns the old value).
+  - **Not checked:** any address above 7, or code coverage (I did not measure it). The testbench is my own, so it shares my reading of the spec.
+- **Synthesis (sky130hd, `synth_0001`, completed):** 5624 cells and 69992 um² area. No timing was produced.
+
+The spec contradicts itself on the memory size, so the address width is the main risk. The text says 8 words of 6 bits, but it also gives `reg [DEPTH-1:0] RAM [2**WIDTH-1:0]`. I made the address ports `DEPTH` (8) bits wide and the array `2**DEPTH` (256) words of 6 bits. A hidden testbench that drives only addresses 0 to 7 will work with this. The 256 words are also why the area is large.

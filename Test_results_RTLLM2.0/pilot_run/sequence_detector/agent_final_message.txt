@@ -1,0 +1,8 @@
+I wrote the detector, and it lints clean, passes my self-test and synthesizes. I did not run a second independent reading of the spec, so the output timing is my interpretation. I did not measure code coverage.
+
+- **RTL:** `sequence_detector.v` is a Moore FSM with states IDLE, S1, S2, S3 and S4. `sequence_detected` is high while the state is S4, so it goes high on the clock edge that captures the final `1` of `1001`. Detection overlaps, so `1001001` is detected twice. Reset is asynchronous and active-low.
+- **Lint:** clean under Verilator.
+- **Self-test:** `sequence_detector_tb.v` printed `TEST PASSED` (sim_0001, Icarus). It checks the output after every clock against a reference model built from a 4-bit history window. The stimulus was a directed pattern with overlaps and near-misses, then 500 random bits, then a reset in the middle of a sequence.
+- **Synthesis:** sky130hd, `max_stage="synth"` (run `synth_0001`) completed. Area is 170.16 µm² with 10 cells. No timing was measured at the synth stage.
+
+**Risk:** the spec doesn't say whether the output comes straight from the state or one cycle later. I chose straight from the state, and a hidden testbench that expects a registered, one-cycle-later output would disagree.

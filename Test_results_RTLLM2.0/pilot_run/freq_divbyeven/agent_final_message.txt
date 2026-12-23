@@ -1,0 +1,6 @@
+`freq_divbyeven` passes lint and simulation and synthesizes cleanly on sky130hd. Synthesis stopped at the synth stage as requested, so there is no place-and-route timing or power.
+
+- **RTL:** `freq_divbyeven.v` has ports `clk`, `rst_n` and `clk_div`. `NUM_DIV` defaults to 6 and the counter `cnt` is 4 bits. Reset is asynchronous and active low. `cnt` increments while it is below `NUM_DIV/2-1`. At that limit it clears and `clk_div` toggles.
+- **Lint:** the Verilator lint was clean.
+- **Self-test:** my testbench (`freq_divbyeven_tb.v`) printed `TEST PASSED` in `sim_0001`. It checks `clk_div` against an expected value every cycle for `NUM_DIV` = 6, 2 and 32 over 200 cycles after reset release. It also checks a mid-operation reset and the restart after it for 100 more cycles. The checks flag unknown (X) values as failures. The testbench is my own, with no independent second reading of the spec, and I did not measure code coverage.
+- **Synthesis:** `synth_0001` completed. The area is 182.68 µm² and the cell count is 12.

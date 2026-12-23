@@ -1,0 +1,26 @@
+{
+ "suite": "verilogeval",
+ "agent": "llm",
+ "model": "frontier-llm",
+ "pilot": 2,
+ "ids": "",
+ "all": false,
+ "limit": 0,
+ "seed": 7,
+ "parallel": 2,
+ "timeout": 1800,
+ "run_tag": "pilot_run",
+ "resume": false,
+ "baseline_only": false,
+ "dry_run": false,
+ "selected": [
+  "Prob025_reduction",
+  "Prob043_vector5",
+  "Prob134_2014_q3c",
+  "Prob032_vector0",
+  "Prob107_fsm1s",
+  "Prob111_fsm2s",
+  "Prob145_circuit8",
+  "Prob144_conwaylife"
+ ]
+}

@@ -1,0 +1,12 @@
+The 8-bit ring counter is written, simulates correctly and synthesizes cleanly.
+
+- **RTL:** `ring_counter.v` has ports `clk`, `reset` and `out[7:0]`. On each rising clock edge, `reset` loads `8'b0000_0001`. Otherwise the 1 rotates left, and the MSB wraps to the LSB.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `ring_counter_tb.v` passed (`sim_0001`, Icarus), printing TEST PASSED.
+  - **Checked:** the reset value, 20 cycles of rotation including wrap-around, and a reset in the middle of operation followed by correct counting from the start.
+  - **Expected values:** every check uses an expected value computed in the testbench, and any unknown (X) output counts as a failure.
+  - **Not measured:** code coverage.
+- **Synthesis:** sky130hd, stopped at the synth stage (`synth_0001`), completed. The area is 210.2 µm² and the cell count is 16.
+- **Not run:** place and route, so there are no timing, power or fmax numbers. The equivalence and gate-level simulation checks were not run either.
+
+I did not get a separate second reading of the spec, so the testbench rests on my own reading of it. The spec is simple enough that I consider that low risk.

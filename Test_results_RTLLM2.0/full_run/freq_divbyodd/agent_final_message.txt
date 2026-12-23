@@ -1,0 +1,17 @@
+`freq_divbyodd.v` is written, passes my self-test, lints clean and synthesizes. Synthesis gives 390.37 µm² and 34 cells on sky130hd, stopped at the `synth` stage.
+
+- **RTL:** `freq_divbyodd` takes the parameter `NUM_DIV` (default 5) and has ports `clk`, `rst_n` and `clk_div`.
+  - The posedge and negedge counters, `cnt1` and `cnt2`, each wrap at `NUM_DIV-1`.
+  - `clk_div1` and `clk_div2` are high while the counter is below `NUM_DIV/2` (integer truncation), and each starts a new high interval when its counter wraps to 0.
+  - `clk_div = clk_div1 | clk_div2`.
+  - Reset is asynchronous and active-low: counters go to 0 and the dividers to 1.
+- **Lint:** verilator reports it clean.
+- **Self-test:** `freq_divbyodd_tb.v` printed TEST PASSED (sim_0003) after two earlier failed runs (sim_0001, sim_0002). Both failures came from my testbench, not the RTL: it counted edges right after reset (and in sim_0001 never saw a reset edge at time 0), so it flagged irregular intervals. I added a warm-up gate and the third run passed. After that change, `clk_div` for `NUM_DIV=5` and `NUM_DIV=7` is measured at exactly 5 and 7 input clock periods. The `NUM_DIV=5` output is high for 2.5 clock periods.
+- **Reset checks:** the testbench confirms `clk_div` is 1 right after reset, including a mid-run reset at an unaligned phase.
+- **Synthesis:** run synth_0001 completed with no timing data, since the flow stopped at `synth`.
+
+Not verified:
+- I wrote the expected waveform myself, with no independent reference.
+- The cycle-by-cycle waveform against the original RTLLM reference is unchecked. The spec leaves some room in how the high interval aligns after the counter wraps, so the hidden testbench could expect slightly different timing. I picked the reading that matches "starts a new high interval when the counter wraps".
+- Only `NUM_DIV` = 5 and 7 were tested.
+- I did not run code coverage, gate-level simulation, or place and route.

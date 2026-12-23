@@ -1,0 +1,6 @@
+`TopModule` is a single module with one output, `out`, assigned to 0. It lints clean, passes its self-test and synthesizes. The design is trivial, so the test and the synthesis result don't tell you much beyond that.
+
+- **RTL:** `TopModule.sv` is `module TopModule(output out); assign out = 1'b0; endmodule`.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `TopModule_tb.sv` checks `out === 1'b0` once, 1 ns into the simulation. The run (`sim_0001`) printed `TEST PASSED`. It is a single check, which is all a constant output needs.
+- **Synthesis:** I ran sky130hd with `max_stage=synth`, using `constraints_mode="bypass"`. The run (`synth_0001`) completed with area 11.2608 µm² and 2 cells. There is no timing data because the flow stopped at synthesis and the design has no clock. The spec tool warned that no clock port was detected, which is expected here.

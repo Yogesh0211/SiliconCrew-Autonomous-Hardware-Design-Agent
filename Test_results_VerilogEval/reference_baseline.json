@@ -1,0 +1,3130 @@
+{
+ "Prob001_zero": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 11.2608,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob002_m2014_q4i": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 11.2608,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob003_step_one": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 11.2608,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob004_vector2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 240.2304,
+   "cell_count": 32,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob005_notgate": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 3.7536,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob006_vectorr": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 60.0576,
+   "cell_count": 8,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob007_wire": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 7.5072,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob008_m2014_q4h": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 7.5072,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob009_popcount3": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 20.0192,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob010_mt2015_q4a": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 16.2656,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob011_norgate": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 3.7536,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob012_xnorgate": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 8.7584,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob013_m2014_q4e": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 3.7536,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob014_andgate": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 6.256,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob015_vector1": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 120.1152,
+   "cell_count": 16,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob016_m2014_q4j": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 118.864,
+   "cell_count": 11,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob017_mux2to1v": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 1712.8928,
+   "cell_count": 111,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob018_mux256to1": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 2215.8752,
+   "cell_count": 145,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob019_m2014_q4f": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 13.7632,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob020_mt2015_eq2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 21.2704,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob021_mux256to1v": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 8504.4064,
+   "cell_count": 722,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob022_mux2to1": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 15.0144,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob023_vector100r": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 750.72,
+   "cell_count": 100,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob024_hadd": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 12.512,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob025_reduction": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 61.3088,
+   "cell_count": 7,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob026_alwaysblock1": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 13.7632,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob027_fadd": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 20.0192,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob028_m2014_q4a": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 15.0144,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob029_m2014_q4g": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 22.5216,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob030_popcount255": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 5509.0336,
+   "cell_count": 309,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob031_dff": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 20.0192,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob032_vector0": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 45.0432,
+   "cell_count": 6,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob033_ece241_2014_q1c": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 307.7952,
+   "cell_count": 34,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob034_dff8": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 160.1536,
+   "cell_count": 8,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob035_count1to10": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 173.9168,
+   "cell_count": 19,
+   "min_period_ns": 1.093,
+   "fmax_mhz": 915.2,
+   "wns_ns": 8.9074,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob036_ringer": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 16.2656,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob037_review2015_count1k": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 464.1952,
+   "cell_count": 51,
+   "min_period_ns": 1.262,
+   "fmax_mhz": 792.5,
+   "wns_ns": 8.7381,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob038_count15": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 150.144,
+   "cell_count": 13,
+   "min_period_ns": 0.828,
+   "fmax_mhz": 1207.9,
+   "wns_ns": 9.1721,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob039_always_if": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 26.2752,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob040_count10": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 173.9168,
+   "cell_count": 19,
+   "min_period_ns": 0.882,
+   "fmax_mhz": 1133.1,
+   "wns_ns": 9.1175,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob041_dff8r": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 210.2016,
+   "cell_count": 16,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob042_vector4": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 240.2304,
+   "cell_count": 32,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob043_vector5": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 272.7616,
+   "cell_count": 31,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob044_vectorgates": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 47.5456,
+   "cell_count": 10,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob045_edgedetect2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 390.3744,
+   "cell_count": 24,
+   "min_period_ns": 0.523,
+   "fmax_mhz": 1910.6,
+   "wns_ns": 9.4766,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob046_dff8p": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 213.9552,
+   "cell_count": 17,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob047_dff8ar": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 203.9456,
+   "cell_count": 9,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob048_m2014_q4c": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 33.7824,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob049_m2014_q4b": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 28.7776,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob050_kmap1": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 6.256,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob051_gates4": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 83.8304,
+   "cell_count": 11,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob052_gates100": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 2279.6864,
+   "cell_count": 283,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob053_m2014_q4d": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 28.7776,
+   "cell_count": 2,
+   "min_period_ns": 0.523,
+   "fmax_mhz": 1910.6,
+   "wns_ns": 9.4766,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob054_edgedetect": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 430.4128,
+   "cell_count": 24,
+   "min_period_ns": 0.478,
+   "fmax_mhz": 2093.8,
+   "wns_ns": 9.5224,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob055_conditional": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 1027.2352,
+   "cell_count": 138,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob056_ece241_2013_q7": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 33.7824,
+   "cell_count": 3,
+   "min_period_ns": 0.523,
+   "fmax_mhz": 1911.3,
+   "wns_ns": 9.4768,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob057_kmap2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 21.2704,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob058_alwaysblock2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 36.2848,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob059_wire4": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 30.0288,
+   "cell_count": 4,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob060_m2014_q4k": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 105.1008,
+   "cell_count": 8,
+   "min_period_ns": 0.516,
+   "fmax_mhz": 1939.5,
+   "wns_ns": 9.4844,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob061_2014_q4a": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 51.2992,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob062_bugs_mux2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 131.376,
+   "cell_count": 9,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob063_review2015_shiftcount": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 227.7184,
+   "cell_count": 20,
+   "min_period_ns": 1.237,
+   "fmax_mhz": 808.1,
+   "wns_ns": 8.7626,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob064_vector3": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 243.984,
+   "cell_count": 33,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob065_7420": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 12.512,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob066_edgecapture": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 1795.472,
+   "cell_count": 163,
+   "min_period_ns": 0.512,
+   "fmax_mhz": 1952.0,
+   "wns_ns": 9.4877,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob067_countslow": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 186.4288,
+   "cell_count": 19,
+   "min_period_ns": 1.07,
+   "fmax_mhz": 934.2,
+   "wns_ns": 8.9296,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob068_countbcd": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 810.7776,
+   "cell_count": 87,
+   "min_period_ns": 1.538,
+   "fmax_mhz": 650.1,
+   "wns_ns": 8.4617,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob069_truthtable1": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 15.0144,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob070_ece241_2013_q2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 38.7872,
+   "cell_count": 5,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob071_always_casez": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 75.072,
+   "cell_count": 12,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob072_thermostat": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 21.2704,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob073_dff16e": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 608.0832,
+   "cell_count": 51,
+   "min_period_ns": 0.544,
+   "fmax_mhz": 1837.6,
+   "wns_ns": 9.4558,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob074_ece241_2014_q4": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 86.3328,
+   "cell_count": 7,
+   "min_period_ns": 0.537,
+   "fmax_mhz": 1862.9,
+   "wns_ns": 9.4632,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob075_counter_2bc": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 100.096,
+   "cell_count": 9,
+   "min_period_ns": 0.847,
+   "fmax_mhz": 1181.2,
+   "wns_ns": 9.1534,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob076_always_case": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 235.2256,
+   "cell_count": 27,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob077_wire_decl": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 16.2656,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob078_dualedge": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 58.8064,
+   "cell_count": 4,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob079_fsm3onehot": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 42.5408,
+   "cell_count": 5,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob080_timer": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 593.0688,
+   "cell_count": 59,
+   "min_period_ns": 2.121,
+   "fmax_mhz": 471.4,
+   "wns_ns": 7.8786,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob081_7458": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 22.5216,
+   "cell_count": 4,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob082_lfsr32": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 1097.3024,
+   "cell_count": 99,
+   "min_period_ns": 0.692,
+   "fmax_mhz": 1445.7,
+   "wns_ns": 9.3083,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob083_mt2015_q4b": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 8.7584,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob084_ece241_2013_q12": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 304.0416,
+   "cell_count": 11,
+   "min_period_ns": 0.61,
+   "fmax_mhz": 1639.9,
+   "wns_ns": 9.3902,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob085_shift4": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 175.168,
+   "cell_count": 17,
+   "min_period_ns": 0.653,
+   "fmax_mhz": 1532.3,
+   "wns_ns": 9.3474,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob086_lfsr5": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 167.6608,
+   "cell_count": 15,
+   "min_period_ns": 0.598,
+   "fmax_mhz": 1672.2,
+   "wns_ns": 9.402,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob087_gates": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 56.304,
+   "cell_count": 8,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob088_ece241_2014_q5b": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 52.5504,
+   "cell_count": 6,
+   "min_period_ns": 0.643,
+   "fmax_mhz": 1555.5,
+   "wns_ns": 9.3571,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob089_ece241_2014_q5a": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 105.1008,
+   "cell_count": 9,
+   "min_period_ns": 0.702,
+   "fmax_mhz": 1424.7,
+   "wns_ns": 9.2981,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob090_circuit1": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 6.256,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob091_2012_q2b": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 16.2656,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob092_gatesv100": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 3251.8688,
+   "cell_count": 401,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob093_ece241_2014_q3": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 28.7776,
+   "cell_count": 5,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob094_gatesv": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 128.8736,
+   "cell_count": 17,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob095_review2015_fsmshift": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": false,
+   "area_um2": null,
+   "cell_count": null,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": "synthesis failed",
+   "synth_sec": 6.1,
+   "run_id": "synth_0001",
+   "error_detail": ""
+  }
+ },
+ "Prob096_review2015_fsmseq": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": false,
+   "area_um2": null,
+   "cell_count": null,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": "synthesis failed",
+   "synth_sec": 6.0,
+   "run_id": "synth_0001",
+   "error_detail": ""
+  }
+ },
+ "Prob097_mux9to1v": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 1395.088,
+   "cell_count": 185,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob098_circuit7": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 23.7728,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob099_m2014_q6c": {
+  "grader": {
+   "valid": false,
+   "mode": null,
+   "tried": {
+    "iverilog-2012": "compile_error",
+    "iverilog-2005": "compile_error",
+    "verilator": "compile_error"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 17.5168,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob100_fsm3comb": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 23.7728,
+   "cell_count": 4,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob101_circuit4": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 6.256,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob102_circuit3": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 8.7584,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob103_circuit2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 26.2752,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob104_mt2015_muxdff": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 35.0336,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob105_rotate100": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 6238.4832,
+   "cell_count": 469,
+   "min_period_ns": 1.04,
+   "fmax_mhz": 961.7,
+   "wns_ns": 8.9602,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob106_always_nolatches": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 102.5984,
+   "cell_count": 11,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob107_fsm1s": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 35.0336,
+   "cell_count": 3,
+   "min_period_ns": 0.604,
+   "fmax_mhz": 1656.2,
+   "wns_ns": 9.3962,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob108_rule90": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 20444.608,
+   "cell_count": 2158,
+   "min_period_ns": 0.667,
+   "fmax_mhz": 1499.3,
+   "wns_ns": 9.333,
+   "error": null,
+   "synth_sec": 12.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob109_fsm1": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 38.7872,
+   "cell_count": 3,
+   "min_period_ns": 0.676,
+   "fmax_mhz": 1479.3,
+   "wns_ns": 9.324,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob110_fsm2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 37.536,
+   "cell_count": 4,
+   "min_period_ns": 0.585,
+   "fmax_mhz": 1708.2,
+   "wns_ns": 9.4146,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob111_fsm2s": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 31.28,
+   "cell_count": 3,
+   "min_period_ns": 0.555,
+   "fmax_mhz": 1801.2,
+   "wns_ns": 9.4448,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob112_always_case2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 27.5264,
+   "cell_count": 5,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob113_2012_q1g": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 17.5168,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob114_bugs_case": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 222.7136,
+   "cell_count": 31,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob115_shift18": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 4272.848,
+   "cell_count": 366,
+   "min_period_ns": 1.24,
+   "fmax_mhz": 806.7,
+   "wns_ns": 8.7604,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob116_m2014_q3": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 12.512,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob117_circuit9": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 122.6176,
+   "cell_count": 12,
+   "min_period_ns": 0.977,
+   "fmax_mhz": 1023.2,
+   "wns_ns": 9.0227,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob118_history_shift": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 1518.9568,
+   "cell_count": 140,
+   "min_period_ns": 0.679,
+   "fmax_mhz": 1473.6,
+   "wns_ns": 9.3214,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob119_fsm3": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 140.1344,
+   "cell_count": 9,
+   "min_period_ns": 0.738,
+   "fmax_mhz": 1354.6,
+   "wns_ns": 9.2618,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob120_fsm3s": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 131.376,
+   "cell_count": 11,
+   "min_period_ns": 0.644,
+   "fmax_mhz": 1552.6,
+   "wns_ns": 9.3559,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob121_2014_q3bfsm": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 163.9072,
+   "cell_count": 16,
+   "min_period_ns": 0.619,
+   "fmax_mhz": 1615.8,
+   "wns_ns": 9.3811,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob122_kmap4": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 26.2752,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob123_bugs_addsubz": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 495.4752,
+   "cell_count": 68,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob124_rule110": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 22144.9888,
+   "cell_count": 2670,
+   "min_period_ns": 0.75,
+   "fmax_mhz": 1332.6,
+   "wns_ns": 9.2496,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob125_kmap3": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 11.2608,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob126_circuit6": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 195.1872,
+   "cell_count": 28,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob127_lemmings1": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 41.2896,
+   "cell_count": 5,
+   "min_period_ns": 0.603,
+   "fmax_mhz": 1659.5,
+   "wns_ns": 9.3974,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob128_fsm_ps2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 116.3616,
+   "cell_count": 9,
+   "min_period_ns": 0.605,
+   "fmax_mhz": 1653.2,
+   "wns_ns": 9.3951,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob129_ece241_2013_q8": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 107.6032,
+   "cell_count": 6,
+   "min_period_ns": 0.697,
+   "fmax_mhz": 1434.7,
+   "wns_ns": 9.303,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob130_circuit5": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 130.1248,
+   "cell_count": 8,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob131_mt2015_q4": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 6.256,
+   "cell_count": 1,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob132_always_if2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 11.2608,
+   "cell_count": 2,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob133_2014_q3fsm": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 269.008,
+   "cell_count": 24,
+   "min_period_ns": 0.595,
+   "fmax_mhz": 1681.2,
+   "wns_ns": 9.4052,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob134_2014_q3c": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 23.7728,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob135_m2014_q6b": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 21.2704,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob136_m2014_q6": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 193.936,
+   "cell_count": 17,
+   "min_period_ns": 0.656,
+   "fmax_mhz": 1525.3,
+   "wns_ns": 9.3444,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob137_fsm_serial": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": false,
+   "area_um2": null,
+   "cell_count": null,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": "synthesis failed",
+   "synth_sec": 6.0,
+   "run_id": "synth_0001",
+   "error_detail": ""
+  }
+ },
+ "Prob138_2012_q2fsm": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 202.6944,
+   "cell_count": 19,
+   "min_period_ns": 0.66,
+   "fmax_mhz": 1515.6,
+   "wns_ns": 9.3402,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob139_2013_q2bfsm": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 237.728,
+   "cell_count": 23,
+   "min_period_ns": 0.608,
+   "fmax_mhz": 1643.9,
+   "wns_ns": 9.3917,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob140_fsm_hdlc": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 301.5392,
+   "cell_count": 24,
+   "min_period_ns": 0.758,
+   "fmax_mhz": 1320.0,
+   "wns_ns": 9.2424,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob141_count_clock": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 1350.0448,
+   "cell_count": 157,
+   "min_period_ns": 1.785,
+   "fmax_mhz": 560.2,
+   "wns_ns": 8.2149,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob142_lemmings2": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 167.6608,
+   "cell_count": 16,
+   "min_period_ns": 0.848,
+   "fmax_mhz": 1179.9,
+   "wns_ns": 9.1525,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob143_fsm_onehot": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 91.3376,
+   "cell_count": 14,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob144_conwaylife": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 39868.2368,
+   "cell_count": 2872,
+   "min_period_ns": 3.087,
+   "fmax_mhz": 323.9,
+   "wns_ns": 6.9127,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob145_circuit8": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 38.7872,
+   "cell_count": 3,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob146_fsm_serialdata": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": false,
+   "area_um2": null,
+   "cell_count": null,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": "synthesis failed",
+   "synth_sec": 6.0,
+   "run_id": "synth_0001",
+   "error_detail": ""
+  }
+ },
+ "Prob147_circuit10": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 40.0384,
+   "cell_count": 2,
+   "min_period_ns": 0.748,
+   "fmax_mhz": 1337.6,
+   "wns_ns": 9.2524,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob148_2013_q2afsm": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 183.9264,
+   "cell_count": 16,
+   "min_period_ns": 0.726,
+   "fmax_mhz": 1377.4,
+   "wns_ns": 9.274,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob149_ece241_2013_q4": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 251.4912,
+   "cell_count": 26,
+   "min_period_ns": 0.834,
+   "fmax_mhz": 1199.3,
+   "wns_ns": 9.1662,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob150_review2015_fsmonehot": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 73.8208,
+   "cell_count": 13,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob151_review2015_fsm": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 269.008,
+   "cell_count": 31,
+   "min_period_ns": 1.258,
+   "fmax_mhz": 794.7,
+   "wns_ns": 8.7416,
+   "error": null,
+   "synth_sec": 9.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob152_lemmings3": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": false,
+   "area_um2": null,
+   "cell_count": null,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": "synthesis failed",
+   "synth_sec": 6.0,
+   "run_id": "synth_0001",
+   "error_detail": ""
+  }
+ },
+ "Prob153_gshare": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 16159.248,
+   "cell_count": 1449,
+   "min_period_ns": 3.003,
+   "fmax_mhz": 333.0,
+   "wns_ns": 6.9974,
+   "error": null,
+   "synth_sec": 12.1,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob154_fsm_ps2data": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 596.8224,
+   "cell_count": 33,
+   "min_period_ns": 0.605,
+   "fmax_mhz": 1653.2,
+   "wns_ns": 9.3951,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ },
+ "Prob155_lemmings4": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": false,
+   "area_um2": null,
+   "cell_count": null,
+   "min_period_ns": null,
+   "fmax_mhz": null,
+   "wns_ns": null,
+   "error": "synthesis failed",
+   "synth_sec": 6.0,
+   "run_id": "synth_0001",
+   "error_detail": ""
+  }
+ },
+ "Prob156_review2015_fancytimer": {
+  "grader": {
+   "valid": true,
+   "mode": "iverilog-2012",
+   "tried": {
+    "iverilog-2012": "pass"
+   }
+  },
+  "ppa": {
+   "ok": true,
+   "area_um2": 937.1488,
+   "cell_count": 107,
+   "min_period_ns": 1.784,
+   "fmax_mhz": 560.4,
+   "wns_ns": 8.2156,
+   "error": null,
+   "synth_sec": 9.0,
+   "run_id": "synth_0001"
+  }
+ }
+}

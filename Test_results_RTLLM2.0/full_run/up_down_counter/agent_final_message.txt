@@ -1,0 +1,13 @@
+I wrote the 16-bit up/down counter, and it lints clean, passes its own simulation and synthesizes. The final RTL is `up_down_counter.v`.
+
+- **Design:** `up_down_counter(clk, reset, up_down, count[15:0])`. On each rising clock edge, `reset` sets the count to 0. Otherwise it increments when `up_down` is 1 and decrements when it is 0, wrapping at both ends.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `up_down_counter_tb.v` printed TEST PASSED (run `sim_0001`). It compares `count` against a model after every edge and treats an unknown value as a failure. It covers:
+  - reset
+  - 70,000 up-counts, which wraps 65535 to 0
+  - 70,000 down-counts, which wraps 0 to 65535
+  - 200 mixed-direction steps
+  - a reset in the middle of counting
+- **Synthesis:** `synth_0001` completed on sky130hd, stopping at the synthesis stage as requested. Area is 1112.3 um², with 128 cells. Timing, power and equivalence checks were skipped because the run stopped at synthesis.
+
+I did not run coverage measurement or formal checks. The testbench was written by me, so it only checks my own reading of the spec.

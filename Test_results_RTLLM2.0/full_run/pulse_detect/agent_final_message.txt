@@ -1,0 +1,8 @@
+`pulse_detect.v` passes lint and its self-test, and it synthesized cleanly on sky130hd. Synthesis area is 91.34 µm² with 6 cells.
+
+- **RTL:** `pulse_detect.v` has ports `clk`, `rst_n`, `data_in` and `data_out`. It is a 3-state FSM with an asynchronous active-low reset and a registered `data_out`. The output goes high when the FSM has seen 0 then 1 and `data_in` is now 0. Overlapping pulses are detected.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `pulse_detect_tb.v` ends in TEST PASSED. It covers the spec example (01010 gives 00101), a wide high (0110, no pulse), 00100, all ones, overlapping pulses (0101010) and an async reset in the middle of a pulse. My first run failed only because one expected value in the testbench was wrong. I corrected the testbench and left the RTL unchanged.
+- **Synthesis:** The sky130hd run completed through the synth stage. Timing and signoff were not run because the flow stopped at synth.
+
+One thing I did not verify: the spec leaves the output timing ambiguous. I read the 00101 example as the output being registered and visible just after the edge that samples the pulse's last 0. If the hidden testbench samples one cycle later or earlier, the result could be off by one.

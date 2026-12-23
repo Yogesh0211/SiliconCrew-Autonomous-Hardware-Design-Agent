@@ -1,0 +1,13 @@
+`multi_16bit` is written, passes my self-test, and synthesizes cleanly. The final RTL is `multi_16bit.v`, with the same ports as the spec.
+
+- **Lint:** Verilator passed with one warning (WIDTHTRUNC on `areg[i-1]`). It is harmless, since `i-1` is at most 15 in that branch.
+- **Self-test:** `multi_16bit_tb.v` printed TEST PASSED (sim_0001).
+  - It checks each result against `a*b` and rejects X values.
+  - It covers 0×0, 1×1, 0xFFFF×0xFFFF, 0xFFFF×1, 1×0xFFFF, 0x8000×0x8000, 12345×54321 and 300 random pairs.
+  - It checks that `done` falls once `start` drops.
+  - It also does one reset in the middle of an operation and checks that `done` and `yout` clear.
+- **Synthesis:** sky130hd, synth stage only, completed (synth_0001). Area is 5441.47 µm² and the cell count is 572. I did not run place-and-route, so there is no timing or power data.
+
+I used the original RTLLM reference as I remember it, not as checked. The spec doesn't say when `yout_r` is cleared, so I clear it when `i==0` and `start` is high, which starts each multiply from zero. The result is complete and `done` is high at `i==17`.
+
+My testbench only checks `yout` once `done` is high. A hidden testbench that also checks `yout` at other moments, such as while `start` is low, could behave differently.

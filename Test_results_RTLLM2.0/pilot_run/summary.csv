@@ -1,0 +1,10 @@
+suite,pid,category,size,multi_module,sequential,pass,fail_reason,self_test_passed,debug_iterations,tb_writes_after_verify,lint_runs,sim_runs,sim_fail,waveform_calls,agent_synth_success,synth_ok,cells,ref_cells,area_um2,ref_area_um2,area_ratio,fmax_mhz,ref_fmax_mhz,fmax_ratio,agent_wall_sec,agent_cost_usd,agent_num_turns,agent_output_tokens,spec_words,ref_loc,rtl_loc,status
+rtllm,RAM,memory/fifo,medium,False,True,True,,True,0,0,1,1,0,0,True,True,5624,274,69992.128,3517.1232,19.9,511.6,886.5,0.577,55.2,0.11366699999999999,8,3844,363,30,32,done
+rtllm,ROM,memory/fifo,small,False,False,True,,True,0,0,1,1,0,0,True,True,20,18,158.9024,123.8688,1.283,,,,45.5,0.0901341,8,2232,157,15,18,done
+rtllm,barrel_shifter,combinational,small,True,False,True,,True,0,0,1,1,0,0,True,True,38,36,285.2736,292.7808,0.974,,,,47.5,0.09761969999999999,8,2626,291,36,39,done
+rtllm,comparator_3bit,arithmetic/pipelined,small,False,False,True,,True,0,0,1,1,0,0,True,True,11,11,83.8304,83.8304,1.0,,,,44.5,0.1907663,8,2009,174,11,11,done
+rtllm,freq_divbyeven,sequential/control,small,False,True,True,,True,0,0,1,1,0,0,True,True,12,12,182.6752,182.6752,1.0,1060.7,1060.7,1.0,49.2,0.0960666,8,2860,213,25,19,done
+rtllm,pulse_detect,fsm,small,False,True,False,functional_mismatch,True,2,0,2,2,1,0,True,True,6,10,91.3376,140.1344,0.652,1710.3,1468.4,1.165,66.5,0.1429555,12,4862,244,55,30,done
+rtllm,radix2_div,arithmetic/pipelined,medium,False,True,True,,True,0,0,1,1,0,0,True,True,295,297,2249.6576,2502.4,0.899,434.1,486.2,0.893,78.5,0.26600440000000003,9,6731,335,69,63,done
+rtllm,sequence_detector,fsm,small,False,True,True,,True,0,1,1,1,0,0,True,True,10,14,170.1632,183.9264,0.925,1147.7,1353.0,0.848,54.3,0.1066944,8,3376,211,38,24,done
+rtllm,serial2parallel,sequential/control,medium,False,True,False,functional_mismatch,True,0,1,1,2,1,0,True,True,41,57,603.0784,865.8304,0.697,868.7,694.4,1.251,79.7,0.17297860000000004,12,6312,264,38,27,done

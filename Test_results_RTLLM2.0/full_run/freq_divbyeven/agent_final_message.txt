@@ -1,0 +1,9 @@
+`freq_divbyeven` is written, passes my self-test, and synthesizes on sky130hd. The synthesis run reports 182.68 µm² and 12 cells.
+
+- **RTL:** `freq_divbyeven.v` has parameter `NUM_DIV` (default 6), a 4-bit `cnt` and the ports `clk`, `rst_n` and `clk_div`. On each clock edge it increments `cnt` while `cnt < NUM_DIV/2 - 1`. Otherwise it clears `cnt` and toggles `clk_div`. Reset is asynchronous and active-low, and it clears both `cnt` and `clk_div`.
+- **Lint:** Verilator lint was clean.
+- **Self-test:** `freq_divbyeven_tb.v` printed TEST PASSED (run `sim_0001`).
+  - It checks the output against a reference model on every falling clock edge, for `NUM_DIV` of 6, 2 and 32.
+  - It also checks a mid-run reset, which must force `clk_div` to 0.
+  - I did not test other `NUM_DIV` values, such as 4 or 16.
+- **Synthesis:** run `synth_0001` completed with `max_stage="synth"`. Place-and-route, timing and power were not run, so there is no timing result.

@@ -1,0 +1,563 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Inter font for professional typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    /* Midnight Clay — cool dark. Brand/primary = blue; status colors stay
+       SEPARATE from brand so warnings never collide with the accent. Warm
+       tokens the palette didn't name (text-*, destructive/success/warning,
+       *-foreground pairs) are re-derived to the cool palette here. */
+    --background: 222 9% 5%;            /* Cool near-black */
+    --foreground: 222 16% 91%;         /* Cool off-white text */
+
+    --card: 222 9% 8%;                  /* Cool elevated surface */
+    --card-foreground: 222 16% 91%;
+
+    --popover: 222 9% 8%;
+    --popover-foreground: 222 16% 91%;
+
+    --primary: 204 86% 59%;            /* Clay blue — brand/action */
+    --primary-foreground: 210 60% 9%;  /* dark ink on the bright-blue fill */
+
+    --secondary: 222 9% 11%;
+    --secondary-foreground: 222 16% 91%;
+
+    --muted: 222 9% 11%;
+    --muted-foreground: 222 9% 57%;    /* Dimmed cool text */
+
+    --accent: 222 9% 15%;              /* Hover/active states */
+    --accent-foreground: 222 16% 91%;
+
+    /* Secondary accent — links, info banners, and "running" (shared by design). */
+    --info: 264 54% 66%;
+    --info-foreground: 0 0% 100%;
+
+    --destructive: 8 60% 55%;          /* solid red — fail/violated buttons */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 50% 45%;            /* solid green — pass / timing met */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 43 80% 50%;             /* amber */
+    --warning-foreground: 0 0% 0%;
+
+    /* Run/status semantics (meaning, never decoration). status-running shares
+       the info accent by design — the accent hue is the "attention" color,
+       distinct from pass/fail/warn; status-fail is tuned lighter for text use. */
+    --status-pass: 142 50% 48%;
+    --status-fail: 8 62% 60%;
+    --status-warn: 43 80% 52%;
+    --status-running: 264 54% 66%;
+
+    --border: 222 11% 17%;             /* Cool subtle borders */
+    --input: 222 9% 11%;
+    --ring: 204 86% 59%;               /* Blue focus rings */
+
+    --radius: 0.5rem;
+
+    /* Cool surface hierarchy */
+    --surface-0: 222 9% 5%;
+    --surface-1: 222 9% 8%;
+    --surface-2: 222 9% 11%;
+    --surface-3: 222 9% 15%;
+
+    /* Elevation shadow tint (cool) */
+    --shadow: 224 40% 3%;
+
+    /* Semantic text colors (cool) */
+    --text-primary: 222 16% 91%;
+    --text-secondary: 222 10% 66%;
+    --text-muted: 222 9% 57%;
+
+    /* Motion language — one set of durations/easing across the app. */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in: cubic-bezier(0.4, 0, 0.2, 1);
+    --dur-fast: 120ms;
+    --dur-base: 180ms;
+    --dur-slow: 280ms;
+  }
+
+  .light {
+    /* Midnight Clay — warm paper light. Blue brand accent on warm off-white
+       surfaces. The elevation ladder mirrors dark: surface-1 (cards/popovers)
+       is the *brightest*, then surface-0 (app bg), then surface-2, surface-3
+       step progressively deeper so panels separate. Text/status tokens hit
+       WCAG AA (≥4.5 normal) on surfaces 0–2. */
+    --background: 40 26% 96%;          /* warm paper app bg */
+    --foreground: 40 16% 15%;          /* warm near-black ink */
+
+    --card: 40 26% 98.5%;              /* brightest paper for cards */
+    --card-foreground: 40 16% 15%;
+
+    --popover: 40 26% 98.5%;
+    --popover-foreground: 40 16% 15%;
+
+    --primary: 204 90% 38%;            /* Clay blue — L=38% so white text clears AA (~5.1:1) */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 26% 92%;
+    --secondary-foreground: 40 16% 15%;
+
+    --muted: 40 26% 92%;
+    --muted-foreground: 40 10% 38%;    /* AA ≥4.5 on surfaces 0–2 */
+
+    --accent: 40 26% 88%;
+    --accent-foreground: 40 16% 15%;
+
+    --info: 264 54% 50%;               /* accent, darker for light bg (AA) */
+    --info-foreground: 0 0% 100%;
+
+    --destructive: 8 66% 44%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 54% 30%;
+    --success-foreground: 0 0% 100%;
+    --warning: 43 84% 34%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Status as text/dot/border on light — all AA as text on surfaces 0–2. */
+    --status-pass: 142 54% 34%;
+    --status-fail: 8 66% 46%;
+    --status-warn: 43 84% 38%;
+    --status-running: 264 54% 50%;
+
+    --border: 40 28% 83%;              /* warm, visible against bright cards */
+    --input: 40 26% 92%;
+    --ring: 204 90% 38%;
+
+    --radius: 0.5rem;
+
+    /* Visible elevation ladder (perceptible luminance step each rung). */
+    --surface-0: 40 26% 96%;           /* app bg, slightly deeper */
+    --surface-1: 40 26% 98.5%;         /* elevated panels/cards — brightest */
+    --surface-2: 40 26% 92%;           /* headers / nested wells */
+    --surface-3: 40 26% 88%;           /* hover / deepest chips */
+
+    /* Elevation shadow tint (warm) */
+    --shadow: 36 22% 60%;
+
+    --text-primary: 40 16% 15%;
+    --text-secondary: 40 12% 32%;
+    --text-muted: 40 10% 38%;          /* AA ≥4.5 on surfaces 0–2 */
+  }
+}
+
+/* Codex agent surface: a subtle violet accent scope. The shared chat
+   components read --primary / --ring, so putting data-runtime="codex" on the
+   ChatArea wrapper recolors text-primary / bg-primary / focus rings to violet
+   only inside the Codex panel — same components, a different paint. */
+[data-runtime="codex"] {
+  --primary: 258 90% 66%;   /* ≈ violet-500 */
+  --ring: 258 90% 66%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Smoother font rendering */
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Custom scrollbar - Claude-style thin and subtle */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Even thinner scrollbar for nested areas */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* Panel resize handle - more visible */
+[data-panel-group-direction="horizontal"] > [data-panel-resize-handle-id] {
+  width: 1px;
+  background: hsl(var(--border));
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+[data-panel-group-direction="horizontal"] > [data-panel-resize-handle-id]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -3px;
+  right: -3px;
+  bottom: 0;
+  background: transparent;
+}
+
+[data-panel-group-direction="horizontal"] > [data-panel-resize-handle-id]:hover,
+[data-panel-group-direction="horizontal"] > [data-panel-resize-handle-id][data-resize-handle-active] {
+  width: 3px;
+  background: hsl(var(--primary));
+}
+
+/* Prose customization for better markdown rendering */
+.prose {
+  --tw-prose-body: hsl(var(--text-primary));
+  --tw-prose-headings: hsl(var(--text-primary));
+  --tw-prose-lead: hsl(var(--text-secondary));
+  --tw-prose-links: hsl(var(--primary));
+  --tw-prose-bold: hsl(var(--text-primary));
+  --tw-prose-counters: hsl(var(--text-secondary));
+  --tw-prose-bullets: hsl(var(--text-muted));
+  --tw-prose-hr: hsl(var(--border));
+  --tw-prose-quotes: hsl(var(--text-secondary));
+  --tw-prose-quote-borders: hsl(var(--border));
+  --tw-prose-captions: hsl(var(--text-muted));
+  --tw-prose-code: hsl(var(--primary));
+  --tw-prose-pre-code: hsl(var(--text-primary));
+  --tw-prose-pre-bg: hsl(var(--surface-2));
+  --tw-prose-th-borders: hsl(var(--border));
+  --tw-prose-td-borders: hsl(var(--border));
+}
+
+/* Long unbreakable tokens — workspace paths, URLs, long inline code — must wrap
+   instead of establishing a min-content width that overflows a narrow chat rail.
+   `anywhere` (not `break-word`) is required: only it lets the element shrink
+   below its longest word, so the flex row can cap to the pane width. */
+.prose {
+  overflow-wrap: anywhere;
+}
+
+.prose code:not([class*="language-"]) {
+  background: hsl(var(--surface-2));
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+  font-weight: 500;
+  color: hsl(var(--primary));
+  overflow-wrap: anywhere;
+}
+
+.prose code::before,
+.prose code::after {
+  content: none !important;
+}
+
+.prose pre {
+  background: hsl(var(--surface-2)) !important;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.prose pre code {
+  background: transparent !important;
+  padding: 0;
+  color: hsl(var(--text-primary));
+}
+
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.prose thead {
+  background: hsl(var(--surface-2));
+}
+
+.prose th {
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.prose td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.prose tbody tr:hover {
+  background: hsl(var(--surface-1));
+}
+
+/* Chat markdown — density-scoped type scale. ChatArea measures its own width
+   and stamps data-density (see components/chat/density.tsx); the chat wrapper
+   declares the base font-size and everything below scales in em off it, so
+   the ~350px IDE rail and the centered agent conversation share ONE type
+   system. The absolute .prose sizes above remain for the report viewer.
+   (Specificity note: these element rules are what actually size the chat —
+   utility classes on the rendered elements lose to `.prose h1` etc.) */
+[data-density] .prose h1 {
+  font-size: 1.3em;
+  margin: 1.25em 0 0.5em;
+}
+
+[data-density] .prose h2 {
+  font-size: 1.15em;
+  margin: 1.1em 0 0.45em;
+}
+
+[data-density] .prose h3 {
+  font-size: 1.05em;
+  margin: 1em 0 0.4em;
+}
+
+[data-density] .prose p {
+  margin: 0.6em 0;
+  line-height: 1.65;
+}
+
+[data-density] .prose th,
+[data-density] .prose td {
+  padding: 0.4em 0.65em;
+}
+
+[data-density] .prose th {
+  font-size: 0.8em;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.prose h1 {
+  font-size: 1.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose h2 {
+  font-size: 1.25rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose h3 {
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose p {
+  margin: 0.75rem 0;
+  line-height: 1.7;
+}
+
+.prose ul, .prose ol {
+  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+}
+
+.prose li {
+  margin: 0.25rem 0;
+  line-height: 1.6;
+}
+
+.prose blockquote {
+  border-left: 3px solid hsl(var(--primary));
+  padding-left: 1rem;
+  margin: 1rem 0;
+  font-style: italic;
+  color: hsl(var(--text-secondary));
+}
+
+.prose strong {
+  font-weight: 600;
+  color: hsl(var(--text-primary));
+}
+
+.prose a {
+  color: hsl(var(--primary));
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.prose a:hover {
+  text-decoration: underline;
+}
+
+/* Loading animations */
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--surface-1)) 0%,
+    hsl(var(--surface-2)) 50%,
+    hsl(var(--surface-1)) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Message bubble styles */
+.message-user {
+  background: hsl(var(--surface-2));
+  border-radius: 1rem 1rem 0.25rem 1rem;
+}
+
+.message-assistant {
+  background: transparent;
+}
+
+/* Tool call card styles */
+.tool-card {
+  background: hsl(var(--surface-1));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  transition: all 0.15s ease;
+}
+
+.tool-card:hover {
+  border-color: hsl(var(--muted-foreground) / 0.3);
+}
+
+.tool-card-success {
+  border-left: 3px solid hsl(var(--success));
+}
+
+.tool-card-error {
+  border-left: 3px solid hsl(var(--destructive));
+}
+
+.tool-card-running {
+  border-left: 3px solid hsl(var(--primary));
+}
+
+/* Artifact tabs styling */
+.artifact-tab {
+  transition: all 0.15s ease;
+}
+
+.artifact-tab[data-state="active"] {
+  background: hsl(var(--surface-2));
+  border-bottom: 2px solid hsl(var(--primary));
+}
+
+/* Session card styles */
+.session-card {
+  transition: all 0.15s ease;
+  border-radius: 0.5rem;
+}
+
+.session-card:hover {
+  background: hsl(var(--surface-2));
+}
+
+.session-card-active {
+  background: hsl(var(--surface-2));
+  border-left: 3px solid hsl(var(--primary));
+}
+
+/* Input focus styles */
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+/* Button hover states */
+.btn-ghost:hover {
+  background: hsl(var(--surface-2));
+}
+
+/* Selection colors */
+::selection {
+  background: hsl(var(--primary) / 0.3);
+  color: hsl(var(--text-primary));
+}
+
+/* Code syntax highlighting overrides */
+.hljs,
+[class*="language-"] {
+  background: hsl(var(--surface-2)) !important;
+}
+
+/* Smooth transitions globally */
+button, a, input, textarea {
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-timing-function: ease;
+  transition-duration: 150ms;
+}
+
+/* Disable transitions when user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom focus ring */
+.focus-ring:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Gradient text for headings */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(220 90% 70%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass effect for modals */
+.glass {
+  background: hsl(var(--surface-1) / 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Hover card effect */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px hsl(var(--background) / 0.5);
+}

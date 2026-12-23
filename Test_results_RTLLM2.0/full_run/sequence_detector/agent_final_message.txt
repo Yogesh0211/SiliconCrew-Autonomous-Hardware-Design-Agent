@@ -1,0 +1,6 @@
+I built `sequence_detector` in `sequence_detector.v` (top module, ports `clk`, `rst_n`, `data_in`, `sequence_detected`). Lint was clean, my own testbench passed, and synthesis completed.
+
+- **Design:** it is a Moore FSM with states IDLE, S1, S2, S3 and S4, and an asynchronous active-low reset to IDLE. `sequence_detected` is high while the state is S4, so it goes high the cycle after the final `1` of `1001` is clocked in. Detection overlaps, so `1001001` is detected twice.
+- **Self-test:** `sequence_detector_tb.v` printed `TEST PASSED` (sim_0001, Icarus). It sends a 32-bit stream containing several `1001` occurrences, including overlapping ones, and checks the output every cycle against a shift-register reference. It also checks that a mid-stream reset clears the detector. It does not check reset asserted while the output is high, or toggling `data_in` between clock edges.
+- **Synthesis:** `synth_0001` on sky130hd with `max_stage="synth"` completed. Area is 170.16 µm² and the cell count is 10. Place-and-route and timing were not run (partial flow), so there is no timing result.
+- **Output timing:** the spec doesn't say when the output should go high. I chose a combinational output from state S4. An external testbench that expects an output registered one cycle later would disagree with this.

@@ -1,0 +1,7 @@
+I wrote the 4-bit BCD adder in `adder_bcd.v`. It passes its self-test and synthesizes on sky130hd to 25 cells and 242.73 µm² of area.
+
+- **RTL:** `adder_bcd.v` is a combinational module with the ports from the spec. It adds A, B and Cin in binary. If the result is above 9, it adds 6 and sets `Cout`.
+- **Lint:** Verilator passed with one harmless warning, that bit 4 of the internal `cor` signal is unused.
+- **Self-test:** `adder_bcd_tb.v` checks all 200 valid-BCD combinations (A and B from 0 to 9, Cin 0 or 1). It compares `Sum` and `Cout` against `(a+b+c) % 10` and `(a+b+c) > 9`, and fails on any X or Z. Run `sim_0001` printed `TEST PASSED`.
+- **Synthesis:** `synth_0001` completed with `max_stage=synth` and `constraints_mode=bypass`. The design has no clock, so no timing was measured. The log shows a harmless warning that port `clk` was not found.
+- **Not tested:** inputs above 9 (A or B from 10 to 15), because the spec only defines BCD digits. Gate-level simulation and equivalence checking were not run.

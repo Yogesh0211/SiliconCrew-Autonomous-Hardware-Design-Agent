@@ -1,0 +1,7 @@
+The `freq_divbyfrac` divider is written, lints clean, passes my self-test and synthesizes. I haven't checked it against the hidden testbench, and I didn't try to match the RTLLM reference's internal structure.
+
+- **RTL:** `freq_divbyfrac.v` has a 0–6 counter, a posedge-generated clock and a negedge-generated clock, OR-ed together. Reset is asynchronous and active-low. The output is high for 3 half-steps and low for 4, which gives a 3.5-cycle period.
+- **Self-test:** `freq_divbyfrac_tb.v` (sim_0001) printed "TEST PASSED". It measured the high time at 15 ns and the period at 35 ns for 6 consecutive periods, with a 10 ns clock. It also checked that `clk_div` is 0 after a mid-run reset and not X at the end.
+- **Test gaps:** I did not measure code coverage. The high-time check uses a time delta rather than a sampled reference pattern, and the period check skips the first period.
+- **Lint:** Verilator reported it clean.
+- **Synthesis:** sky130hd, synth stage only (synth_0001), completed. Area is 235.2 µm² with 19 cells. No timing or power numbers exist because the flow stopped at synth.

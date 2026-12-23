@@ -1,0 +1,8 @@
+`serial2parallel` is written, passes its own simulation, and synthesizes cleanly. The testbench is a limited self-test and I did not run an independent reference or code coverage.
+
+- **RTL:** `serial2parallel.v`. It has a 4-bit counter and a shift register that takes bits MSB first. After the 8th valid bit, `dout_valid` goes high on the next clock with `dout_parallel` holding the byte. `din_valid` is ignored in that output cycle, and the next group starts after it. Reset is asynchronous and active low.
+- **Lint:** clean under Verilator.
+- **Simulation:** `serial2parallel_tb.v` printed `TEST PASSED` (sim_0002). It checks a back-to-back byte, the ignored `din_valid` cycle in the output cycle, and a byte sent with `din_valid` toggling every other cycle.
+- **Testbench history:** the first run failed because of a race in my testbench, not the RTL. I fixed the testbench and reran.
+- **Not tested:** reset in the middle of a group, and `din_valid` held low for long stretches. The testbench has no independent reference model.
+- **Synthesis:** sky130hd, synth stage only (synth_0001), completed with area 603.08 µm² and 41 cells. Timing was not evaluated because I stopped at synthesis, as instructed.

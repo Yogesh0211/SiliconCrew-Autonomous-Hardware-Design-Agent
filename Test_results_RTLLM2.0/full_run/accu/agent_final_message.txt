@@ -1,0 +1,11 @@
+**Result:** `accu` passes lint and my own simulation, and synthesizes on sky130hd to 1209.91 µm² and 112 cells.
+
+- **RTL:** `accu.v`, with the `accu` top and the exact spec ports. It has an asynchronous active-low reset. It accumulates `data_in` on each cycle where `valid_in=1`. On the 4th valid sample it registers the 4-sample sum into `data_out` and pulses `valid_out` for one cycle.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `accu_tb.v` printed "TEST PASSED (18 outputs)" in `sim_0001`, with no X values flagged.
+  - **Checked against a reference model:** a scoreboard in the testbench computes the expected sums.
+  - **Cases covered:** zero-gap back-to-back samples at 0xFF (the maximum sum), random data with `valid_in` gaps, random back-to-back samples, and a reset in the middle of a group.
+  - **Coverage:** I did not run code coverage.
+  - **Independent check:** I did not get a second reading of the spec from an independent oracle.
+  - **Spec reading:** I assumed `valid_out` appears on the cycle after the 4th valid input, which is the usual registered-output behavior. The spec doesn't say exactly when it should rise.
+- **Synthesis:** `synth_0001`, with `max_stage=synth`, completed. This is a synthesis-only run, so there is no place-and-route timing, signoff or equivalence result.

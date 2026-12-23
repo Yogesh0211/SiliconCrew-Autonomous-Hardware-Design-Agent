@@ -1,0 +1,8 @@
+`TopModule` is written, lints clean, passes its self-test and synthesizes. It uses 6 cells and 45.04 µm² on sky130hd.
+
+- **RTL:** `TopModule.sv` is purely combinational. It has `outv = vec`, `o0 = vec[0]`, `o1 = vec[1]` and `o2 = vec[2]`, with the ports exactly as the spec gives them.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `TopModule_tb.sv` drives all 8 input values and checks every output, failing on any X. It printed `TEST PASSED` (sim_0001, Icarus). It only checks my own reading of the spec. The design is simple enough that I don't see a real risk there.
+- **Synthesis:** `synth_0001` completed with `max_stage="synth"`. I used `constraints_mode="bypass"` since there's no clock. Timing, signoff and equivalence checks were skipped because the flow stopped at synth.
+
+I didn't run coverage measurement or the independent-oracle check.

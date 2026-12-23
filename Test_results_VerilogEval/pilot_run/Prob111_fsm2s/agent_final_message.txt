@@ -1,0 +1,8 @@
+`TopModule` is written, lints clean, passes its self-test and synthesizes. It is a two-state Moore FSM in `TopModule.sv`, with a one-bit state register and `out` equal to the state.
+
+- **Behavior:** reset is synchronous and active-high, and it sends the FSM to OFF. In OFF, `j=1` goes to ON. In ON, `k=1` goes to OFF. The interface is exactly `clk`, `reset`, `j`, `k` and `out`.
+- **Lint:** Verilator reported it clean.
+- **Self-test (`TopModule_tb.sv`):** it passed (`sim_0001`, Icarus). The testbench compares `out` every cycle against a reference model written in the testbench, and it fails if `out` is X. It runs directed OFF→ON→OFF transitions, then 400 cycles of random `j`, `k` and `reset`.
+- **Synthesis:** `synth_0001` on sky130hd ran to the synth stage only and completed. Area is 31.28 µm² and the cell count is 3. I did not run place and route, so there are no timing or power numbers.
+
+The reference model in the testbench comes from my reading of the spec, so it is not an independent check. The FSM is very small, so I think the risk is low.

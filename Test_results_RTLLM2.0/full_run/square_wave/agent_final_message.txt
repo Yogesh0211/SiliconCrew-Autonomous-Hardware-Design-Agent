@@ -1,0 +1,8 @@
+`square_wave` is written, passes my self-test, and synthesizes cleanly on sky130hd. Synthesis gave 583.06 µm² of area and 59 cells.
+
+- **RTL:** `square_wave.v` has `clk`, `freq[7:0]` and `wave_out`. An 8-bit `count` increments each clock. When `count == freq-1` it resets to 0 and `wave_out` toggles. `count` and `wave_out` start at 0 through an `initial` block, since the spec has no reset port.
+- **Lint:** Verilator lint was clean.
+- **Self-test:** `square_wave_tb.v` printed `TEST PASSED` (run `sim_0001`). It compares `wave_out` every cycle against a reference model written from the spec, and treats X values as failures. It covers freq = 1, 2, 3, 4, 5, 10, 200 and 255, plus freq = 0 (where `freq-1` wraps to 255) and freq changing mid-run.
+- **Synthesis:** run `synth_0001` completed at `max_stage="synth"`. No timing figures exist because synthesis stopped before timing analysis.
+
+I did not run code coverage, an independent-oracle review, or gate-level simulation. Behaviour at freq = 0 and for freq changes mid-run follows the spec's literal compare, not a stated requirement.

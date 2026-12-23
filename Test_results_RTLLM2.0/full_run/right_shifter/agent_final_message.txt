@@ -1,0 +1,11 @@
+`right_shifter` passes lint, simulates correctly and synthesizes. It is in `right_shifter.v`.
+
+- **RTL:** The module has ports `clk`, `d` and `output reg [7:0] q`. `q` starts at 0 through an `initial` statement. On each rising edge it does `q <= (q >> 1); q[7] <= d;`, as the spec describes.
+- **Lint:** Verilator lint was clean.
+- **Self-test:** `right_shifter_tb.v` passed (`TEST PASSED`, `sim_0002`).
+  - It checks the initial `q` of 0, then compares `q` to a reference shift model after each of 100 clock edges.
+  - The first 20 inputs follow a fixed pattern and the other 80 are random.
+  - Each comparison fails on X/Z values.
+  - I did not measure code coverage, and I did not test a mid-run reset because the design has no reset port.
+- **Synthesis:** sky130hd, synth stage only, completed (`synth_0001`). Area is 160.15 µm² and the cell count is 8. I ran no place-and-route, so there are no timing or power numbers.
+- **First testbench attempt:** My first testbench failed to compile because it used `ref` as a variable name, which is a keyword under Icarus's SystemVerilog mode. I renamed it to `expv`, and the RTL was unchanged.

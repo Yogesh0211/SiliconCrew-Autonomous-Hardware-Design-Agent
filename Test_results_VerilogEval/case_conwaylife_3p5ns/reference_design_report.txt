@@ -1,0 +1,17 @@
+TopModule · sky130hd · 1 design files · design files last changed 12-21 05:49Z
+
+CHECKS (measured by tools; each row names its run)
+pass  timing       setup +0.253 ns · hold +0.609 ns · at 3.5 ns · finish stage                                                                                                                                                                  synth_0001.sta_0001  current
+pass  signoff      final artifacts present, route DRC clean                                                                                                                                                                                     synth_0001           current
+pass  constraints  No spec found; generated fallback constraints.sdc from the explicit clock period on port 'clk'. The clock port was NOT verified against the netlist — if this design's clock is named differently the run is unconstrained.  synth_0001           current
+none  equiv        this flow does not run an equivalence check                                                                                                                                                                                  synth_0001
+ --   lint         not run
+ --   sim.rtl      not run
+ --   sim.gate     not run
+
+SPEC  clock period: target 3.5 ns, min period 3.25 ns — pass (synth_0001)
+
+METRICS  synth_0001
+area 39868.237 µm²  cells 2872  worst slack 0.25 ns [TT (typical)]  tns 0 ns  fmax 307.94 MHz [TT (typical)]  min period 3.25 ns [TT (typical)]  power 16.2 mW
+
+There is no overall verdict: read the rows. Detail: get_run_report(run_id).

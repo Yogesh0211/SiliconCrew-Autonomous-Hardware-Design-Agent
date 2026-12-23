@@ -1,0 +1,6 @@
+The 64-bit Johnson counter is written, passes my own testbench, and synthesizes cleanly.
+
+- **RTL:** `JC_counter.v`. It has the ports `clk`, `rst_n` and `Q[63:0]`. Reset is asynchronous and active-low. On each clock edge it shifts right, appending `~Q[0]` at the top.
+- **Lint:** clean under Verilator.
+- **Self-test:** `JC_counter_tb.v` printed `TEST PASSED` (sim_0001, Icarus). It compares `Q` against a reference model for 300 cycles after reset. It also checks that `Q` is all ones at cycle 64, back to zero at cycle 128, and that reset clears `Q` asynchronously. I did not measure code coverage, run an independent oracle, or test mid-run resets beyond the final async one.
+- **Synthesis:** synth_0001 (sky130hd, synth stage only) completed with 65 cells and 1605.29 µm² area. There are no timing numbers because the flow stopped at synthesis.

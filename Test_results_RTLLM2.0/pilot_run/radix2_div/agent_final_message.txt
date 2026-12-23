@@ -1,0 +1,20 @@
+I built the divider in `radix2_div.v`. It passed my self-test and synthesized on sky130hd. Synthesis was stopped at the synth stage, so there is no place-and-route timing.
+
+- **Self-test:** `radix2_div_tb.v` ran 25,446 operations with 0 errors and printed `TEST PASSED`.
+  - It covers all dividends against a sampled set of nonzero divisors, in both unsigned and signed modes. The expected values come from Verilog's own `/` and `%`.
+  - It also covers the edge cases −128/−1, −128/1, 127/−128, 255/255 and 255/1. It checks that `res_valid` clears after `res_ready`, and that a reset in the middle of an operation clears `res_valid`.
+- **Lint:** Verilator lint was clean.
+- **Synthesis:** completed with no errors. Area is 2249.66 µm² and the cell count is 295.
+- **Timing:** no slack or fmax figures exist for this run.
+
+**Divide by zero:** divisor 0 is not tested, and the result is not correct there. The spec doesn't define it, so I left it undefined.
+
+**Not measured:** I did not run code coverage or the independent-oracle check, and I did not run a gate-level simulation of the synthesized netlist.
+
+**Design notes:**
+- It takes 8 shift-subtract cycles per operation.
+- The signed quotient takes the XOR of the two operand signs, and the remainder takes the dividend's sign.
+- `result` is `{remainder, quotient}`.
+- `res_valid` rises when the division finishes and drops when `res_ready` is high.
+- I used separate `rem` and `q` registers instead of the spec's single 16-bit `SR` register.
+- It keeps the `cnt` and `start_cnt` names. A hidden testbench that only checks the ports should not notice the difference.

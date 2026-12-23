@@ -1,0 +1,7 @@
+`TopModule` is written and drives `one` high all the time. Lint, simulation and synthesis all passed.
+
+- **RTL:** `TopModule.sv` has one output, `one`, set with `assign one = 1'b1;`. It has no clock or reset.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `TopModule_tb.sv` checks that `one === 1'b1`, so an X or Z would also fail. It printed `TEST PASSED` in simulation `sim_0001`. This is a trivial test: it checks the output only once, at 5 ns, which is enough for a constant output.
+- **Synthesis:** `synth_0001` (sky130hd, synth stage only) completed. It came out at 11.26 µm² with 2 cells.
+- **Timing:** There is no timing result. The run used `constraints_mode="bypass"`, which constrains a port named `clk` that the design doesn't have, so the log warns "port 'clk' not found". Timing, signoff and equivalence checks were skipped because the flow stopped at synthesis.

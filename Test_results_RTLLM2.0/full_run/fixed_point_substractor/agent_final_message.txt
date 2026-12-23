@@ -1,0 +1,12 @@
+The RTL is in `fixed_point_subtractor.v`. It passed my self-test and synthesized on sky130hd with area 420.4 um² and 57 cells. Lint passed, with one warning that parameter `Q` is unused.
+
+- **Interface:** the module has the spec's parameters `Q=2` and `N=8` (the spec gives no defaults, so I assumed them) and the ports `a`, `b` and `c`, all `[N-1:0]`. It is purely combinational.
+- **Same sign:** the 7 low bits are subtracted as `a - b`, and the result keeps the sign of `a`.
+- **Different sign:** the 7 low bits are added, and the result takes the sign of `a`. That gives positive for a positive and b negative, and negative for a negative and b positive, with no comparison of magnitudes.
+- **Zero:** if the magnitude comes out zero, the sign bit is forced to 0.
+
+The spec's wording ("positive if a is greater than b") is ambiguous for same-sign inputs. I did not compare magnitudes, so a same-sign result like `5 - 7` wraps mod 128 and keeps the input sign. I chose this from my memory of the RTLLM reference design. I couldn't check it, so if the hidden testbench expects true sign-magnitude subtraction, those cases would fail.
+
+- **Self-test:** `fixed_point_subtractor_tb.v` checks all 65,536 input pairs at N=8 against a reference model I wrote in the testbench from the same reading of the spec. It also checks four corner cases and rejects X outputs. It printed TEST PASSED (`sim_0001`).
+- **Not covered:** the check only exercises N=8 and only one reading of the ambiguity. I did not run code coverage or an independent second reading of the spec.
+- **Synthesis:** `synth_0001` ran synthesis only (`max_stage="synth"`) in bypass mode, because there is no clock. There is no timing, power or equivalence data.

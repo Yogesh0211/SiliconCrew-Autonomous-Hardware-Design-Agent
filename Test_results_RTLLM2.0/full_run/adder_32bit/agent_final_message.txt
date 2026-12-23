@@ -1,0 +1,7 @@
+`adder_32bit` is written, passes its own testbench, and synthesizes cleanly. Synthesis stopped at the synth stage, as the task asked, so there is no place-and-route or timing result.
+
+- **RTL:** `adder_32bit.v` holds a `CLA16` block with fully expanded lookahead carries. The top module `adder_32bit(A[32:1], B[32:1], S[32:1], C32)` instantiates two of them, with the low block's carry-out feeding the high block's carry-in.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `adder_32bit_tb.v` passed under Icarus (`TEST PASSED`). It checks 8 corner cases (all zeros, all ones, carry across bit 16, overflow) and 20,000 random pairs against `A+B`. It flags any X or Z output as a failure.
+- **Not covered:** I did not measure code coverage or get an independent second reading of the spec.
+- **Synthesis:** sky130hd, synth stage only, completed. It was run in bypass mode with a default 10 ns clock, but the design has no clock, so there are no timing numbers. Area is 1665.35 µm² and the cell count is 227.

@@ -1,0 +1,12 @@
+`width_8to16` is written, passes my own testbench, and synthesizes on sky130hd.
+
+- **RTL:** `width_8to16.v` has the exact ports from the spec and uses an async active-low reset. The first valid byte is held in `data_lock`. On the second valid byte, `data_out` becomes `{first, second}` and `valid_out` pulses high for one cycle, starting the next clock. A lone byte produces no output until the next valid byte arrives.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `width_8to16_tb.v` passes ("TEST PASSED" in `sim_0002`). My first run failed because the testbench checked `valid_out` one cycle late. I corrected the testbench's timing and left the RTL unchanged. The test covers:
+  - four zero-idle back-to-back bytes (two output words);
+  - a single byte, then a gap of idle cycles, then its partner;
+  - a reset in the middle of a pair (the half-received byte is discarded).
+- **Synthesis:** `synth_0001` (sky130hd, synth stage only) completed. Area is 995.96 µm² and cell count is 56. There is no timing data because the run stopped at synth.
+- **Not verified:** I did no independent-oracle check, no coverage measurement and no formal run. The testbench expectations came from my own reading of the spec. Gate-level simulation was not run either.
+
+Because the spec was ambiguous on `valid_out` timing, I implemented it as a registered `valid_in & flag`. That is what "generated in the next clock cycle after the two data inputs" most plausibly means. If the hidden testbench expects something different, that is the part most likely to differ.

@@ -1,0 +1,7 @@
+`TopModule` is written, lints clean, passes its self-test and synthesizes with sky130hd.
+
+- **RTL:** `TopModule.sv` has the single output `zero`, driven by `assign zero = 1'b0;`. It has no clock or reset.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `TopModule_tb.sv` checks `zero === 1'b0` after 1 ns and printed `TEST PASSED`. This is a very small test, but the spec only asks for a constant LOW. It uses `===`, so an X on the output would fail it.
+- **Synthesis:** The `max_stage="synth"` run `synth_0001` completed. I used `constraints_mode="bypass"` because the design has no clock, so no timing was measured.
+- **Area and cells:** 11.26 µm² and 2 cells.

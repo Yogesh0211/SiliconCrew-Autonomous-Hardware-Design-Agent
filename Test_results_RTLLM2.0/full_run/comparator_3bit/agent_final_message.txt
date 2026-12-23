@@ -1,0 +1,5 @@
+The 3-bit comparator is written, passes my self-test, and synthesizes cleanly on sky130hd.
+
+- **RTL:** `comparator_3bit.v` uses `A_greater = A > B`, `A_equal = A == B` and `A_less = A < B`. The ports match the spec. Verilator lint was clean.
+- **Self-test:** `comparator_3bit_tb.v` checks all 64 combinations of A and B. It checks that each output matches the expected value and that none is X. It also checks that exactly one output is high. The run printed "TEST PASSED". I did not run coverage or use an independent reference, but the check is exhaustive over the whole input space.
+- **Synthesis:** `synth_0001` finished with max_stage=synth (no place and route). The result is 11 cells and 83.83 µm². There is no clock, so timing was not measured. Because I used bypass mode, the log shows a harmless "port 'clk' not found" warning.

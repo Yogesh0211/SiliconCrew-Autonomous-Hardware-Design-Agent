@@ -1,0 +1,8 @@
+The fixed-point adder is written, passes its own simulation, and synthesizes.
+
+- **RTL:** `fixed_point_adder.v` has parameters `Q=8` and `N=16`, ports `a`, `b` and `c`, and a combinational `res` register driving `c`. It adds the magnitudes when the signs match. When they differ, it subtracts the smaller magnitude from the larger. The result takes the sign of the larger operand, and a zero result comes out positive.
+- **Lint:** it passed with one warning, that `Q` is unused. That is expected, because the spec's algorithm never uses `Q`.
+- **Self-test:** `fixed_point_adder_tb.v` passed (`TEST PASSED`, run `sim_0001`). It covers directed cases (both signs, equal magnitudes, `-0` + `+0`, max values) and about 20,000 random pairs. About 2,900 of those pairs are forced to have opposite signs and equal magnitude. Expected values come from a reference model I wrote in the testbench from the spec, and outputs are checked for X/Z.
+- **Synthesis:** `synth_0001` (sky130hd, synth-only) completed with area 2848.98 µm² and 410 cells. I used `constraints_mode="bypass"`, and the design has no clock, so there is no timing data.
+
+Not verified: the hidden testbench's behavior. The spec's wording on result sign is vague, so I followed the usual reading of the spec: if `b` is larger, the sign is the sign of `b`. If the two magnitudes are equal, the sign bit is 0. Overflow is not handled. The magnitude sum wraps within `N-1` bits, and the sign bit stays the same as the inputs'. That is how I read the spec's "managed internally by observing the MSB".

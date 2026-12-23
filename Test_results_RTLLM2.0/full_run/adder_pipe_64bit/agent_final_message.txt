@@ -1,0 +1,13 @@
+The 64-bit pipelined adder passes my own testbench and synthesizes cleanly. I did not run any independent check of the latency against the hidden testbench.
+
+- **RTL:** `adder_pipe_64bit.v`, with the ports as specified. It has four pipeline stages of 16 bits each, with the carry passed from stage to stage. The reset is asynchronous and active low. `result` is the 65-bit sum, and `o_en` is `i_en` delayed by 4 clock cycles.
+- **Lint:** Verilator lint passed on the first version, with 4 warnings (3 width-expansion warnings and an unused `en[3]` bit). I did not re-lint after the fix below.
+- **Bug fixed:** my first version dropped the carry out of each 16-bit chunk, and the testbench caught it with 263 mismatches. I widened the chunk sums to 17 bits.
+- **Self-test:** `adder_pipe_64bit_tb.v` printed `TEST PASSED` on the fixed RTL (`sim_0002`). It checks every result against a golden `a+b`, and it fails on X values and on a mismatch in the count of results. Its stimulus covers:
+  - carry chains across every chunk boundary, all-ones plus 1, all-ones plus all-ones, and 0+0;
+  - 300 random back-to-back operations with no idle cycles;
+  - gapped enables.
+
+  I did not test a reset in the middle of an operation, and I did not measure code coverage.
+- **Synthesis (`synth_0001`, sky130hd, synth stage only):** completed with area 11922.68 um² and 745 cells. No timing or power numbers exist, because the run stopped at synthesis.
+- **Residual risk:** the spec doesn't say how many cycles the pipeline takes. I assumed 4, and a hidden testbench that expects a different latency would fail.

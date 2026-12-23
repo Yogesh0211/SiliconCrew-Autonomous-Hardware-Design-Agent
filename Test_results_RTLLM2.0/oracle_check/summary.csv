@@ -1,0 +1,5 @@
+suite,pid,category,size,multi_module,sequential,pass,fail_reason,self_test_passed,debug_iterations,lint_runs,sim_runs,sim_fail,waveform_calls,agent_synth_success,synth_ok,cells,ref_cells,area_um2,ref_area_um2,area_ratio,fmax_mhz,ref_fmax_mhz,fmax_ratio,agent_wall_sec,agent_cost_usd,agent_num_turns,agent_output_tokens,spec_words,ref_loc,rtl_loc,status
+rtllm,accu,arithmetic/pipelined,medium,False,True,True,,False,0,1,0,0,0,False,True,102,102,944.656,944.656,1.0,527.1,527.1,1.0,0.0,0.0,0,0,193,62,67,done
+rtllm,adder_8bit,arithmetic/pipelined,small,True,False,True,,False,0,1,0,0,0,False,True,16,16,220.2112,220.2112,1.0,,,,0.0,0.0,0,0,75,19,19,done
+rtllm,comparator_4bit,arithmetic/pipelined,small,False,False,True,,False,0,1,0,0,0,False,True,21,21,167.6608,167.6608,1.0,,,,0.0,0.0,0,0,199,14,15,done
+rtllm,radix2_div,arithmetic/pipelined,medium,False,True,True,,False,0,1,0,0,0,False,True,297,297,2502.4,2502.4,1.0,486.2,486.2,1.0,0.0,0.0,0,0,335,69,69,done

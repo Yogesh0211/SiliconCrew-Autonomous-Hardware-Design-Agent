@@ -1,0 +1,9 @@
+`TopModule` is written, passes its self-test and synthesizes cleanly. The 8-bit input is reversed with a single assign, `out = {in[0], in[1], ..., in[7]}`, and the design is purely combinational with no clock or reset.
+
+- **RTL:** `TopModule.sv`, with ports `in[7:0]` and `out[7:0]`.
+- **Lint:** clean under Verilator.
+- **Self-test:** `TopModule_tb.sv` checks all 256 input values, comparing every output bit against `in[7-j]` with `!==`. It passed (`TEST PASSED`, run `sim_0001`).
+- **Synthesis:** sky130hd, stopped at the synth stage (run `synth_0001`), completed with area 60.06 µm² and 8 cells.
+- **Not run:** placement, routing, timing and the equivalence check were skipped because this was a synth-only run, so there is no timing result. Synthesis used `constraints_mode="bypass"` because the design has no clock, so its default `clk` constraint matched nothing. The log shows the expected "port 'clk' not found" warning.
+
+The testbench is exhaustive over the whole input space, so the remaining risk is low. I did not use an independent oracle or measure coverage.

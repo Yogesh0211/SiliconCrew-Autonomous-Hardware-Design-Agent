@@ -1,0 +1,8 @@
+The RTL is in `synchronizer.v`. It passes lint, my self-test and synthesis. The one thing I didn't check is gate-level behaviour, because I only ran synthesis.
+
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `synchronizer_tb.v` printed `TEST PASSED` on the second run (`sim_0002`). Its first run failed because of a testbench bug: `brstn` started at 0, so the design never saw a falling edge and the registers stayed X. I fixed the testbench to apply reset as a real edge, with no change to the RTL.
+- **Test coverage:** the testbench uses clocks of different periods. It checks reset, sync of six data values with enable held for at least 3 `clk_b` cycles, and output hold while `data_en` is low, including while `data_in` changes. It also checks async reset in `clk_b`'s domain (`brstn`). It does not check async reset of the `clk_a` registers (`arstn`) beyond a final pulse, and I did not run coverage.
+- **Synthesis:** sky130hd, synth stage only, run `synth_0001` completed. Area is 320.31 µm² with 15 cells. There is no timing data because I ran with `constraints_mode="bypass"`, and the design has no port named `clk`.
+
+The design follows the spec directly: `data_reg` and `en_data_reg` on `clk_a`, `en_clap_one`, `en_clap_two` and `dataout` on `clk_b`, all with async active-low resets. `dataout` loads `data_reg` when `en_clap_two` is high and holds otherwise.

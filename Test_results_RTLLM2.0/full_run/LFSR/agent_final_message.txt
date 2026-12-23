@@ -1,0 +1,9 @@
+The 4-bit `LFSR` is written, lints clean, passes my self-test, and synthesizes on sky130hd.
+
+- **RTL:** `LFSR.v` has ports `clk`, `rst` and `out[3:0]`. On a rising clock edge, reset clears `out` to 0. Otherwise `out <= {out[2:0], ~(out[3]^out[2])}`.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `LFSR_tb.v` passed in Icarus (`TEST PASSED`, run `sim_0001`). It checks reset, 40 cycles of the shift sequence against an independent model, a mid-run reset, and 10 cycles after it. It also fails on any X on `out`. I did not measure code coverage or run a separate oracle. The model comes from my own reading of the spec, so a misreading would pass in both places.
+- **Synthesis:** run `synth_0001`, sky130hd, stopped at the synth stage, completed.
+  - **Area:** 111.36 µm².
+  - **Cells:** 9.
+  - **Not checked:** timing, power and equivalence, because the run stopped after synthesis.

@@ -1,0 +1,8 @@
+`TopModule` is written, passes my own testbench, and synthesizes on sky130hd. I checked it only against my own reference model, not an independent oracle or a hidden testbench.
+
+- **RTL:** `TopModule.sv` holds the 16x16 toroidal Life, with a synchronous active-high `load` and a next-state function over the 8 wrapped neighbours. Lint was clean under Verilator.
+- **Self-test:** `TopModule_tb.sv` printed TEST PASSED in `sim_0001` on Icarus.
+  - **Reference model:** the testbench compares `q` every cycle against its own reference model, with an unknown-value check on `q`.
+  - **Cases:** a glider wrapping across the corner for 80 steps, the all-zero grid, the all-one grid, and 20 random grids run for 30 steps each. It also checks that `load` overrides the state mid-run.
+  - **Not measured:** code coverage, and I did not use an independent oracle.
+- **Synthesis:** `synth_0001` completed with `max_stage="synth"` on sky130hd. The area is 49914 µm² and the cell count is 3976. No timing was reported at this stage.

@@ -1,0 +1,24 @@
+`asyn_fifo` is written, lints clean, passes my self-test and synthesizes on sky130hd. Synthesis gave an area of 6641.37 µm² and 349 cells.
+
+**RTL:** `asyn_fifo.v` holds `asyn_fifo` (WIDTH=8, DEPTH=16) and a `dual_port_RAM` submodule with the port list from the spec.
+- **Pointers:** each side keeps a binary pointer one bit wider than the address, plus a Gray-code copy. The RAM address is the lower bits of the binary pointer.
+- **Synchronizers:** two-flop synchronizers (`wptr_buff`/`rptr_buff`, then `wptr_syn`/`rptr_syn`) carry the pointers across clock domains.
+- **Flags:** `wfull` is `wptr == {~rptr_syn[MSB:MSB-1], rptr_syn[MSB-2:0]}`. `rempty` is `rptr == wptr_syn`.
+- **Read data:** RAM read data is registered on `rclk`, so `rdata` appears one read-clock cycle after `rinc`.
+- **Resets:** both resets are active-low and asynchronous.
+- **Depth:** the spec mentions both depth 8 and `DEPTH = 16`. I made the pointer width follow `DEPTH`, so the default is a 5-bit Gray pointer, not 4-bit.
+
+**Checks and results:**
+- **Lint:** Verilator lint is clean.
+- **Simulation:** `asyn_fifo_tb.v` printed TEST PASSED in Icarus with 0 errors. It ran with `wclk` at 10 ns and `rclk` at 14 ns.
+  - It checks reset state.
+  - It does a back-to-back fill that confirms `wfull` after exactly 16 writes. It then does a back-to-back drain that confirms `rempty` after 16 reads.
+  - It runs randomized concurrent read/write traffic. A scoreboard checks every read against the written data, with an X check, and 816 reads matched 816 writes.
+- **Synthesis:** `start_synthesis` with `max_stage="synth"` completed as `synth_0001`. No timing was checked, because the run stopped at synth.
+
+**Not verified:**
+- Code coverage was not measured.
+- Mid-operation reset was not tested.
+- I did not run an independent reference model or a gate-level simulation.
+- The synthesis clock was applied to `wclk` as a fallback, because the design has no port named `clk`. That's harmless for an area-only run.
+- The hidden testbench may expect different read-data latency from my registered-read RAM.

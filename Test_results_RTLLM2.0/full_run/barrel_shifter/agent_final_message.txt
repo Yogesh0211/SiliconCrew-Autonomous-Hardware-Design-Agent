@@ -1,0 +1,6 @@
+The 8-bit logical right barrel shifter is written, passes its own test and synthesizes cleanly on sky130hd.
+
+- **RTL:** `barrel_shifter.v` holds `barrel_shifter` and the `mux2X1` submodule. The three stages shift by 4, 2 and 1, with 0 fill on the vacated top bits. Lint (Verilator) was clean.
+- **Self-test:** `barrel_shifter_tb.v` tries all 256 inputs against all 8 shift amounts and compares each output with `in >> ctrl`. It also fails on any X in the output. It printed TEST PASSED. The testbench is exhaustive but shares my reading of the spec. It does not reflect an independent oracle or measured code coverage.
+- **Synthesis:** `synth_0001` ran to the synth stage only and completed. The design has no clock, so I used bypass constraints. Timing and signoff checks were skipped, so there is no timing result.
+- **Area and cells:** 285.27 µm² (about 285 µm²) and 38 cells.

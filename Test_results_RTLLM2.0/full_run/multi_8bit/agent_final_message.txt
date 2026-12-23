@@ -1,0 +1,7 @@
+The 8-bit shift-and-add multiplier is written, passes its self-test, and synthesizes cleanly.
+
+- **RTL:** `multi_8bit.v` is a combinational module with ports `A[7:0]`, `B[7:0]` and `product[15:0]`. It loops over the bits of `B`. For each set bit it adds the shifted copy of `A` to the product, then shifts that copy left by one.
+- **Lint:** Verilator lint was clean.
+- **Self-test:** `multi_8bit_tb.v` checks all 65,536 input pairs against `a*b`, and the check fails on any X or Z output. Simulation run `sim_0001` on Icarus passed with the "TEST PASSED" marker. The exhaustive sweep covers the corner cases, including 0, 255×255 and operands of 1. The testbench computes its expected values with Verilog `*`, so it checks the result against plain multiplication rather than another copy of the shift-and-add logic. I didn't run coverage or the independent-oracle check, so there was no second reading of the spec.
+- **Synthesis:** `synth_0001` on sky130hd stopped at the synth stage and completed. Area is about 3098 µm² and the cell count is 429.
+- **Timing and equivalence:** I did not run timing or equivalence checks, because the flow was synth-only and the design has no clock. I used bypass constraints, so the log's "port 'clk' not found" warning is expected.

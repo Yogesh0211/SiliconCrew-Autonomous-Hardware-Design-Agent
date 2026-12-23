@@ -1,0 +1,8 @@
+`TopModule` is written, passes my self-test, and synthesizes to 6 cells and 41.29 µm² on sky130hd.
+
+- **RTL:** the final file is `TopModule.sv`. It is combinational: a `case` on `y` and `x` gives the next state, `Y0` is bit 0 of that, and `z = (y==3'b011) || (y==3'b100)`. `clk` is in the port list but unused, and I added no reset. The spec doesn't define states 101–111, so I made them go to next state 0.
+- **Lint:** Verilator reported three warnings and no errors. They are an unused `clk`, unused `Y[2:1]`, and `Y` versus `y` differing only in case.
+- **Self-test:** `TopModule_tb.sv` checks `Y0` and `z` for all 5 specified states with both values of `x`, 10 cases in total. It printed "TEST PASSED" on run `sim_0002`.
+- **A mistake of mine:** the first run failed because I had typed one expected-value constant wrong in the testbench. The RTL matched the table, so I fixed the testbench and left the RTL alone.
+- **Synthesis:** run `synth_0001` completed with `max_stage="synth"`. It used `constraints_mode="bypass"`, so there is no timing data. Equivalence and signoff checks were skipped because it was a partial flow.
+- **Not verified:** the testbench never drives `y` = 5, 6 or 7, so my choice for those states is untested. I measured no code coverage.

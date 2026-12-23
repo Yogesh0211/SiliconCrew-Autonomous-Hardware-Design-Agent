@@ -1,0 +1,8 @@
+The 4-bit comparator is written, simulates correctly and synthesizes on sky130hd.
+
+- **RTL:** `comparator_4bit.v` has the exact ports from the spec. It computes `A - B` in 5 bits and takes the borrow as `A_less`. `A_equal` is no borrow with a zero result, and `A_greater` is no borrow with a non-zero result. The outputs are mutually exclusive.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `comparator_4bit_tb.v` checks all 256 A/B combinations and fails on any X value. The Icarus run printed TEST PASSED (run `sim_0001`). The testbench only covers the RTL, not the synthesized netlist.
+- **Synthesis:** run `synth_0001` completed through the `synth` stage only. Area is 163.9 µm² with 20 cells. There is no timing or power data, because the flow stopped at synthesis and the design has no clock.
+
+I did not run a separate independent-oracle check, equivalence check, or place-and-route.

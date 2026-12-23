@@ -1,0 +1,6 @@
+`clkgenerator` passes its self-test and synthesizes, but the delay-based clock is a simulation model, not real hardware.
+
+- **RTL:** `clkgenerator.v` has `module clkgenerator #(parameter PERIOD = 10)(output reg clk)`. An initial block sets `clk` to 0, and `always #(PERIOD/2) clk = ~clk;` toggles it. It starts with `` `timescale 1ns/1ps ``.
+- **Lint:** `linter_tool` with the iverilog engine reported syntax OK. That is a syntax and elaboration check only, with no lint rules.
+- **Self-test:** `clkgenerator_tb.v` printed TEST PASSED (`sim_0001`). It checks that `clk` is 0 at the start, has no X values, and has 5 ns between every edge. It also checks that at least 39 edges occur in 200 ns. I only ran PERIOD=10. Other values, such as an odd PERIOD, were not tested.
+- **Synthesis:** `synth_0001` (sky130hd, synth stage only, bypass constraints) completed. Area is 11.26 µm² with 2 cells. Timing was not evaluated, because the run stopped at synth. I did not read the netlist, so I can't say what the 2 cells are. The delay statement has no hardware meaning, so I'd expect synthesis to have discarded it. The hidden testbench is the real check, because it instantiates the module in simulation.

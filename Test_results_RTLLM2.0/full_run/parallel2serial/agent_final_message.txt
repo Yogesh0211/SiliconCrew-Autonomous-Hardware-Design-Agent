@@ -1,0 +1,12 @@
+`parallel2serial.v` is written, passes my testbench, and synthesizes cleanly on sky130hd. Synthesis gave 236.48 µm² and 13 cells. The area and cell count are from the synthesis run (`synth_0001`).
+
+- **RTL:** The module has the exact ports from the spec: `clk`, `rst_n`, `d[3:0]`, `valid_out` and `dout`. It uses a 2-bit counter, an asynchronous active-low reset, and `dout` driven from the top bit of a 4-bit data register.
+  - When the counter reaches 3, it loads `d`, clears the counter and sets valid.
+  - On every other cycle it clears valid and rotates the data register left.
+  - The spec text is vague, so I wrote it to match the usual RTLLM reference for this module. Your hidden testbench may expect different cycle timing if it was built from a different reading.
+- **Lint:** Verilator reported it clean.
+- **Self-test:** `parallel2serial_tb.v` passed with `TEST PASSED` (`sim_0001`, Icarus).
+  - The testbench compares `valid_out` and `dout` against a reference model every cycle over about 140 random-data cycles.
+  - It also checks for X on the outputs, mid-operation reset, and valid after four cycles from reset.
+  - The reference model has the same structure as the RTL, so it would not catch a misreading of the spec. I did not measure code coverage.
+- **Synthesis:** `synth_0001` ran to the `synth` stage only. There is no timing, place-and-route or equivalence result.

@@ -1,0 +1,5 @@
+`TopModule.sv` is written, passes my self-test and synthesizes on sky130hd. Synthesis came out at 35.03 µm² and 3 cells.
+
+- **RTL:** it uses one state flop with 1 meaning B (out=1) and 0 meaning A (out=0), and `out` is that flop. Reset is synchronous and active-high, and sets the state to B. With `in=0` the state toggles, and with `in=1` it holds, which matches both states' transitions in the spec. Lint was clean (Verilator).
+- **Self-test:** `TopModule_tb.sv` ran in Icarus and printed `TEST PASSED`. It checks `out` against a reference model over 200 random-input cycles, including a two-cycle mid-run reset. It also steps through B→A, stay in A, then A→B directly. The reference model is mine, written from the spec, and the testbench fails if `out` is X. I did not measure code coverage.
+- **Synthesis:** I ran it with `max_stage="synth"`, so there are no place-and-route, timing or power results. The cell count is the 3 cells reported for the run.
